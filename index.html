@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-13"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-14"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -83,7 +83,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 @media(max-width:640px){.top>div{flex-direction:column;align-items:start;gap:6px}#next{font-size:16px;flex:none}}
 @media(max-width:900px){#sea{grid-template-columns:repeat(6,minmax(0,1fr))}.lane{height:48px}.lane::before,.lane::after{top:27px}.lane svg{width:54px;left:clamp(-6px,calc(var(--p) - 27px),calc(100% - 42px))}}
 </style>
-<section class="score dark"><div class="in"><div class="top"><div><span class="n" id="tot"></span><span id="left"></span></div><span id="next"></span></div><a id="sea" href="#dieren"></a><ul id="rew" aria-label="Beloningen"></ul></div></section>
+<section class="score dark"><div class="in"><div class="top"><div><span class="n" id="tot"></span><span id="left"></span></div><span id="next"></span></div><button class="go" id="icego" hidden></button><a id="sea" href="#dieren"></a><ul id="rew" aria-label="Beloningen"></ul></div></section>
 
 <style>
 .hub{background:var(--ice);padding:clamp(20px,3vw,36px) max(4vw,16px) clamp(32px,5vw,56px)}
@@ -194,6 +194,9 @@ html:not(.is-live) .live,.is-live .off{display:none!important}.nm{width:100%;max
 dialog{border:0;padding:0;background:var(--red);color:var(--ink);width:min(460px,92vw);max-height:92vh;overflow:hidden auto;text-align:center}dialog::backdrop{background:#17110fd9}dialog .p{padding:26px 24px 28px;display:grid;justify-items:center;gap:12px;position:relative}dialog.lock{background:var(--ink);color:#fff}
 dialog svg{width:min(270px,34vh)}dialog h3{font-size:clamp(46px,11vw,64px)}dialog p{font-weight:700;font-size:18px}dialog .go{background:var(--ink);color:#fff;margin-top:8px}dialog.lock .go{background:var(--red);color:var(--ink)}
 .rw{background:#ffc53d;color:var(--ink);padding:10px 14px}
+dialog.frost{background:#12a0bd;color:#fff;overflow:hidden}dialog.frost .p{padding:30px 24px}dialog.frost .x{color:#fff}#cube{background:none;border:0;padding:0;animation:wob 2s ease-in-out infinite}#cube svg{width:min(300px,42vh,70vw)}#cube.hit1{animation:bah .3s}.froz h3{color:var(--ink)}.froz{background:#7cc6d2!important;animation:wob 2s ease-in-out infinite}
+#icego{margin:0 0 16px;background:#ffc53d;animation:wob 1.6s ease-in-out infinite}.x{position:absolute;right:8px;top:8px;width:48px;height:48px;border:0;background:none;font:800 34px/1 var(--cond);color:inherit;z-index:9}
+.who3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.who3 button{border:0;background:var(--ice);color:var(--ink);padding:14px 8px;display:grid;justify-items:center;gap:8px;font:italic 800 28px/1 var(--cond)}.who3 button:hover{background:#ffc53d}.who3 svg{width:min(110px,100%)}
 dialog.dd{width:min(620px,94vw);background:#fff;text-align:left}dialog.dd .p{justify-items:stretch;gap:16px;padding:0 0 24px}.dd .hd2{background:var(--red);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px 24px;padding-right:60px}.dd .hd2 svg{width:clamp(84px,20vw,136px);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}.dd h3{font-size:clamp(34px,8vw,54px)}.dd .b2x{padding:0 24px;display:grid;gap:14px}.dd p{font-size:17px}.dd h4{margin:0 0 6px;font:italic 800 25px/1 var(--cond);color:var(--rust)}.dd ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:9px}.dd li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}.dd li::before{content:counter(s);display:grid;place-items:center;height:36px;background:var(--ice);font:italic 800 23px/1 var(--cond)}.dd .win{background:#ffc53d;padding:12px 16px;font-weight:700}.dd .two2{justify-content:start}.dd .go{margin:0;background:var(--red);color:var(--ink)}.dd .go.alt{background:var(--ice)}.dd .x{position:absolute;right:8px;top:8px;width:48px;height:48px;border:0;background:none;font:800 34px/1 var(--cond);color:var(--ink)}
 .fresh svg{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(0) rotate(-25deg)}}
 .cf{position:absolute;top:0;width:12px;height:18px;opacity:0;animation:fall 2.6s linear 2}@keyframes fall{0%{opacity:1;transform:translateY(-30px)}100%{opacity:1;transform:translateY(620px) rotate(720deg)}}
@@ -232,7 +235,7 @@ const Z=A.slice(0,-1),pic=t=>svg(EX[t]||Z.find(a=>a[1]==t)[4]);
 const API='https://script.google.com/macros/s/AKfycbxWVwxYSmzA6Uw__VlOsYPbaxDZ3dhNTT7uvTehqP_IjrKznvNLCLCaDLTxOAG-pEeZ5A/exec';
 const LIVE=!!API&&(location.hostname.endsWith('github.io')||location.hostname=='localhost');if(LIVE)document.documentElement.classList.add('is-live');
 const FIX={Matchdag:1,Maandduel:2,'Nieuwe skill':2,Dierenspot:1,Voedertijd:1,Dierenquiz:1,Memory:1};
-let remote=[],wait_=[],rows,tot,open,nxt;try{remote=LIVE&&JSON.parse(get('walrus-kassa','[]'))||[]}catch{}
+let remote=[],wait_=[],rows,tot,open,nxt,duels=null,seen=+get('walrus-dieren',0)||0;try{remote=LIVE&&JSON.parse(get('walrus-kassa','[]'))||[]}catch{}
 const calc=()=>{rows=[...data.map(x=>({paid:true,...x})),...remote,...wait_.filter(w=>!remote.some(x=>x.id==w.id))];tot=Math.round(rows.reduce((s,x)=>s+x.eur,0)*100)/100;open=A.filter(a=>tot>=a[0]);nxt=A.find(a=>tot<a[0])};calc();
 
 // Menu en overzicht
@@ -240,13 +243,14 @@ $('nav').innerHTML=[['start','Start','Walrus'],['spelen','Spelen','Leeuw'],['die
 const NAMES=['Voedertijd','Dierenquiz','Memory','Basket'],ICON=['Leeuw','Uil','Rode panda','Bal'];
 $('gm').innerHTML=NAMES.map((t,i)=>`<label><input type="radio" name="gm" id="g${i+1}" value="${i}"${i?'':' checked'}><span>${pic(ICON[i])}${t}</span></label>`).join('');
 const paint1=()=>{$('tot').textContent=eur(tot);$('left').textContent=tot>=GOAL?'Missie geslaagd!':'van € '+GOAL;
-$('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!'};paint1();
+$('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!';const z=open.length-seen;$('icego').hidden=z<1;$('icego').textContent=z>1?`Er wachten ${z} ijsblokken: breek ze open!`:'Er wacht een ijsblok: breek het open!'};paint1();
 // Zeeroute: elk dier kleurt van onder naar boven in, de walrus zwemt mee
 const R={100:'De Voncken-match: Bas tegen de meters, basket of voetbal',200:'De Voncken-match, deel 2: tijd voor de revanche',301:'Op naar de keeper day!'},star=(on,t='')=>`<path ${t} d="M60 6 76 42 114 46 85 71 94 110 60 89 26 110 35 71 6 46 44 42Z" fill="${on?'#ff4d1f':'#ffc53d'}" stroke="#17110f" stroke-width="7" stroke-linejoin="round"/>`;
+const CUBE='<path d="M14 18 34 4H98L112 20 108 112 92 120H26L10 108Z" fill="#dff4f9" opacity=".72"/><path d="M14 18 34 4H98L84 22H30Z" fill="#fff" opacity=".85"/><path d="M84 22 98 4 112 20 108 112 92 120Z" fill="#7cc6d2" opacity=".55"/><path d="M24 34V74M32 30V46" stroke="#fff" stroke-width="5" opacity=".9"/>';
 const paint2=()=>{$('rew').innerHTML=Object.entries(R).map(([g,t])=>`<li class="${tot>=g?'got':''}">${svg(star(tot>=g))}<span><b>€ ${g}</b>${t}${tot>=g?' (verdiend!)':''}</span></li>`).join('')};paint2();
 const BUCKET='<path d="M26 50Q60-10 94 50" fill="none" stroke="#17110f" stroke-width="6"/><path d="M36 52 30 26 44 8 56 26 54 52ZM62 52 66 18 80 4 90 24 82 52Z" fill="#b9ecf5"/><path d="M22 50H98L88 114H32Z" fill="#ff4d1f"/><path d="M60 50H98L88 114H60Z" fill="#c9340c"/><path d="M22 50H98L96 62H24Z" fill="#fff8ea"/>';
 const paint3=()=>{$('sea').innerHTML=A.map(([g,t,,,art],i)=>{const from=i?A[i-1][0]:0,f=Math.max(0,Math.min(1,(tot-from)/(g-from))),a=g==GOAL?BUCKET:art,here=(tot>=from&&tot<g)||(g==GOAL&&tot>=g);
-return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hidden="true"><path d="M-2 122 12 108H108L122 122 104 144 58 151 18 143Z" fill="#7cc6d2"/><path d="M-2 122 12 108H108L122 122 60 129Z" fill="#eef8fa"/><g style="filter:brightness(0)" opacity=".42">${a}</g><clipPath id="cp${i}"><rect x="-6" y="${118-118*f}" width="132" height="${118*f}"/></clipPath><g clip-path="url(#cp${i})">${a}</g>${R[g]?star(f==1,'transform="translate(88 -2) scale(.32)"'):''}</svg><b>€ ${g}</b><div class="lane" style="--p:${f*100}%">${here?pic('Walrus'):''}</div></div>`}).join('');
+return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hidden="true"><path d="M-2 122 12 108H108L122 122 104 144 58 151 18 143Z" fill="#7cc6d2"/><path d="M-2 122 12 108H108L122 122 60 129Z" fill="#eef8fa"/><g style="filter:brightness(0)" opacity=".42">${a}</g><clipPath id="cp${i}"><rect x="-6" y="${118-118*f}" width="132" height="${118*f}"/></clipPath>${f==1&&i>=seen?CUBE:`<g clip-path="url(#cp${i})">${a}</g>`}${R[g]?star(f==1,'transform="translate(88 -2) scale(.32)"'):''}</svg><b>€ ${g}</b><div class="lane" style="--p:${f*100}%">${here?pic('Walrus'):''}</div></div>`}).join('');
 $('sea').setAttribute('aria-label',`${eur(tot)} van € ${GOAL} gespaard, ${open.length} van ${A.length} mijlpalen gehaald. Bekijk het team.`)};paint3();
 
 const D=[['2027-01','Memory','Rode panda','Speel het spel op deze site. Minste beurten wint.'],['2027-02','Papierbak-basket','Bal','Tien worpen met een prop papier. Meeste raak wint.'],['2027-03','Dierenspot-race','Wolf','Eén weekend, zoveel mogelijk verschillende dieren op foto.'],['2027-04','Dierenquiz','Uil','Drie rondes op deze site. Meeste juiste antwoorden wint.'],['2027-05','Vrije worpen','Bal','Tien vrije worpen op film. De meters mogen dichterbij staan.'],['2027-06','Bekerflip','Pinguïn','Laat een beker ondersteboven landen. Verste afstand wint.'],['2027-07','Dierengeluiden','Gorilla','Doe vijf dieren na in spraakberichtjes. Meeste geraden wint.'],['2027-08','Trickshot','Tijger','Eén filmpje, om het even wat. De familie stemt.'],['2027-09','Grote finale','Walrus','Voedertijd, Dierenquiz en Memory. Best of three.']];
@@ -261,18 +265,28 @@ const MORE={'2027-01':['Deze site',['Speel drie potjes Memory.','Neem een scherm
 '2027-07':['Je stem',['Neem vijf dierengeluiden op in spraakberichtjes.','Stuur ze door zonder te zeggen welk dier het is.','De andere twee raden.'],'Eén punt per geluid dat juist geraden wordt. Meeste punten wint.',0],
 '2027-08':['Een voorwerp naar keuze en iemand die filmt',['Bedenk een trickshot en oefen zoveel je wil.','Film je beste poging.','Stuur alle drie de filmpjes naar de familie.'],'De familie stemt. Op jezelf stemmen mag niet.',0],
 '2027-09':['Deze site en een videogesprek',['Speel alle drie Voedertijd: langste reeks wint.','Speel de Dierenquiz: meeste juist wint.','Speel Memory: minste beurten wint.'],'Eén punt per spel. Gelijk? Basket beslist: wie scoort eerst drie keer?',1]};
-const mn=k=>{const[y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString('nl-BE',{month:'long'})},td=new Date(),ym=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0'),cur=D.find(d=>d[0]>=ym)||D[D.length-1],W=w=>Object.values(wins).filter(x=>x==w).length;
-$('now').innerHTML=`${pic(cur[2])}<div><p>${cur[0]==ym?'Duel van de maand':'Volgend duel'}: ${mn(cur[0])}</p><h3>${cur[1]}</h3><p>${cur[3]}</p></div><div id="vs">${P.map(p=>`<div><span class="n">${W(p)}</span>${p}</div>`).join('')}</div>`;
-$('du').innerHTML=D.map((d,i)=>`<button type="button" class="${d==cur?'cur':''}" data-i="${i}" aria-haspopup="dialog">${pic(d[2])}<div><p class="m">${mn(d[0])}</p><h3>${d[1]}</h3><p>${wins[d[0]]?`Gewonnen door ${wins[d[0]]}`:d[3]}</p></div></button>`).join('');
-$('now').querySelector('div').insertAdjacentHTML('beforeend','<button class="go" id="nowgo" style="margin-top:14px">Hoe werkt het?</button>');
+const mn=k=>{const[y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString('nl-BE',{month:'long'})},td=new Date(),ym=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0');try{duels=LIVE?JSON.parse(get('walrus-duels','null')):null}catch{}
+const won=k=>(duels&&duels[k])||wins[k];let cur;
+const paint7=()=>{cur=D.find(d=>!won(d[0])&&d[0]<=ym)||D.find(d=>!won(d[0]))||D[D.length-1];const late=cur[0]<ym&&!won(cur[0]),W=w=>D.filter(d=>won(d[0])==w).length,can=duels&&cur[0]<=ym&&!won(cur[0]);
+$('now').innerHTML=`${pic(cur[2])}<div><p>${late?'Wie won het duel':cur[0]==ym?'Duel van de maand':'Volgend duel'}: ${mn(cur[0])}</p><h3>${cur[1]}</h3><p>${cur[3]}</p><div class="two2" style="justify-content:start;margin-top:14px">${can?'<button class="go" id="nowwin">Wie won er?</button>':''}<button class="go ${can?'alt':''}" id="nowgo">Hoe werkt het?</button></div></div><div id="vs">${P.map(p=>`<div><span class="n">${W(p)}</span>${p}</div>`).join('')}</div>`;
+$('du').innerHTML=D.map((d,i)=>`<button type="button" class="${d==cur?'cur':''}" data-i="${i}" aria-haspopup="dialog">${pic(d[2])}<div><p class="m">${mn(d[0])}</p><h3>${d[1]}</h3><p>${won(d[0])?`Gewonnen door ${won(d[0])}`:d[3]}</p></div></button>`).join('');
+$('nowgo').onclick=()=>duel(cur);if($('nowwin'))$('nowwin').onclick=()=>result(cur)};paint7();
 const days=k=>{const[y,m]=k.split('-');return Math.round((new Date(y,m-1,1)-new Date(td.getFullYear(),td.getMonth(),td.getDate()))/864e5)};
-const duel=d=>{const[need,steps,win,g]=MORE[d[0]],n=days(d[0]),w=wins[d[0]],el=$('dlg');el.className='dd';
- el.innerHTML=`<div class="p"><button class="x" id="dx" aria-label="Sluiten">×</button><div class="hd2">${pic(d[2])}<div><p>${mn(d[0])}${w?'':n>0?`, nog ${n} ${n==1?'dag':'dagen'}`:d[0]==ym?', nu bezig!':''}</p><h3 id="dn">${d[1]}</h3></div></div><div class="b2x">${w?`<p class="win">Gewonnen door ${w}!</p>`:''}<div><h4>Wat heb je nodig?</h4><p>${need}</p></div><div><h4>Zo speel je</h4><ol>${steps.map(t=>`<li>${t}</li>`).join('')}</ol></div><p class="win">${win} De laatste legt € 2 in.</p><div class="two2">${g?`<button class="go" id="dplay">${d[0]==ym?'Speel nu':'Alvast oefenen'}</button>`:''}<button class="go ${g?'alt':''}" id="dcall">Daag de anderen uit</button><button class="go alt" id="dlose">Ik ben laatste</button></div><p id="dtxt" hidden></p></div></div>`;
+const duel=d=>{const[need,steps,win,g]=MORE[d[0]],n=days(d[0]),w=won(d[0]),el=$('dlg');el.dataset.fresh='';el.className='dd';
+ el.innerHTML=`<div class="p"><button class="x" id="dx" aria-label="Sluiten">×</button><div class="hd2">${pic(d[2])}<div><p>${mn(d[0])}${w?'':n>0?`, nog ${n} ${n==1?'dag':'dagen'}`:d[0]==ym?', nu bezig!':''}</p><h3 id="dn">${d[1]}</h3></div></div><div class="b2x">${w?`<p class="win">Gewonnen door ${w}!</p>`:''}<div><h4>Wat heb je nodig?</h4><p>${need}</p></div><div><h4>Zo speel je</h4><ol>${steps.map(t=>`<li>${t}</li>`).join('')}</ol></div><p class="win">${win} De laatste legt € 2 in.</p><div class="two2">${g?`<button class="go" id="dplay">${d[0]==ym?'Speel nu':'Alvast oefenen'}</button>`:''}<button class="go ${g?'alt':''}" id="dcall">Daag de anderen uit</button>${duels&&d[0]<=ym?`<button class="go alt" id="dwin">${w?'Uitslag verbeteren':'Wie won er?'}</button>`:duels?'':'<button class="go alt" id="dlose">Ik ben laatste</button>'}</div><p id="dtxt" hidden></p></div></div>`;
  $('dx').onclick=()=>el.close();if(g)$('dplay').onclick=()=>{el.close();choose('w1');choose('g'+g);location.hash='spelen'};
- $('dlose').onclick=()=>{el.close();$('why').value='Maandduel: '+d[1];location.hash='sparen';$('why').dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>$('leg').scrollIntoView(),60)};
+ if($('dwin'))$('dwin').onclick=()=>result(d);if($('dlose'))$('dlose').onclick=()=>{el.close();$('why').value='Maandduel: '+d[1];location.hash='sparen';$('why').dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>$('leg').scrollIntoView(),60)};
  $('dcall').onclick=async()=>{const t=`Missie Walrus, duel van ${mn(d[0])}: ${d[1]}! ${d[3]} De laatste legt € 2 in. Durven jullie? https://elinevonck.github.io/MissionWalrus/#duels`;try{await navigator.clipboard.writeText(t);$('dcall').textContent='Gekopieerd! Plak het in de chat'}catch{$('dtxt').hidden=false;$('dtxt').textContent=t}};
  if(!el.open)el.showModal();el.scrollTop=0};
-$('du').addEventListener('click',e=>{const b=e.target.closest('button');if(b)duel(D[b.dataset.i])});$('nowgo').onclick=()=>duel(cur);
+$('du').addEventListener('click',e=>{const b=e.target.closest('button');if(b)duel(D[b.dataset.i])});
+const result=d=>{const el=$('dlg');let win='',last='';el.dataset.fresh='';el.className='dd';
+ const step=()=>{const q=!win?'Wie won?':!last?'Wie was laatste?':'Klopt dit?';el.innerHTML=`<div class="p"><button class="x" id="dx" aria-label="Sluiten">×</button><div class="hd2">${pic(d[2])}<div><p>${d[1]}, ${mn(d[0])}</p><h3 id="dn">${q}</h3></div></div><div class="b2x">${win&&last?`<p class="win">${win} wint. ${last} was laatste en legt € 2 in.</p><div class="two2"><button class="go" id="rok">Ja, bewaar</button><button class="go alt" id="rno">Opnieuw</button></div>`:`<div class="who3">${P.filter(p=>p!=win).map(p=>`<button data-p="${p}">${pic({Bas:'Leeuw',Eline:'Giraf',Julie:'Zebra'}[p])}${p}</button>`).join('')}</div>`}<p id="rmsg" role="status"></p></div></div>`;
+  $('dx').onclick=()=>el.close();const w=el.querySelector('.who3');if(w)w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!win)win=b.dataset.p;else last=b.dataset.p;step()};
+  if($('rno'))$('rno').onclick=()=>{win=last='';step()};
+  if($('rok'))$('rok').onclick=async()=>{const b=$('rok'),had=open.length;b.disabled=true;b.textContent='Even geduld';let j;try{j=await fetch(API,{method:'POST',body:JSON.stringify({soort:'duel',maand:d[0],winnaar:win,laatste:last})}).then(r=>r.json())}catch{j={ok:false,fout:'Geen verbinding. Probeer het later opnieuw.'}}
+   if(!j.ok){b.disabled=false;b.textContent='Ja, bewaar';$('rmsg').textContent=j.fout||'Er ging iets mis.';return}
+   take(j);el.dataset.fresh=last=='Bas'?1:'';el.innerHTML=`<div class="p"><div class="hd2">${pic({Bas:'Leeuw',Eline:'Giraf',Julie:'Zebra'}[win])}<div><p>${d[1]}</p><h3 id="dn">${win} wint!</h3></div></div><div class="b2x"><p class="win">€ 2 van ${last} staat in de pot.</p><div class="two2"><button class="go" id="dx">Top!</button></div></div></div>`;burst(el.querySelector('.p'),el.clientWidth/2,130,['#ffc53d','#fff','#b9ecf5','#17110f']);const more=open.length>had&&last!='Bas';$('dx').onclick=()=>{el.close();if(more)setTimeout(thanks,250)}}};
+ step();if(!el.open)el.showModal()};
 
 const paint4=()=>{$('hub').innerHTML=NAMES.map((t,i)=>`<a class="g" href="#spelen" data-g="${i+1}">${pic(ICON[i])}<span><b>${t}</b><span>${['25 seconden','5 vragen','6 paren','Schiet raak'][i]}</span></span></a>`).join('')+[['dieren','Het team','Wolf',`${open.length} van ${A.length} vrijgespeeld`],['sparen','Zo groeit de pot','Olifant','8 manieren om te sparen'],['duels','Maandduel','Tijger',`${mn(cur[0])}: ${cur[1]}`],['supporter','Supporter','Pinguïn','Voor familie en vrienden'],['logboek','Logboek','Giraf',rows.length?`${rows.length} keer ingelegd`:'Nog leeg']].map(([h,t,p,s])=>`<a href="#${h}">${pic(p)}<span><b>${t}</b><span>${s}</span></span></a>`).join('')};paint4();
 $('hub').addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a)choose('g'+a.dataset.g)});
@@ -294,28 +308,37 @@ for(const i of['big','goal'])$(i).addEventListener('mousedown',e=>e.preventDefau
 $('big').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();throwFish(690)}});
 
 // Het team: kaarten en onthulling
-const paint5=()=>{$('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g;return `<button class="c ${o?'':'lock'}" data-i="${i}"><span class="n">€ ${g}</span>${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${o||g==GOAL?t:'???'}</h3></button>`}).join('')};paint5();
-const card=(i,fresh)=>{const[g,t,ro,f,s]=A[i],o=tot>=g,d=$('dlg');d.className=(o?'':'lock')+(fresh?' fresh':'');
+const paint5=()=>{$('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g,z=o&&i>=seen;return `<button class="c ${o?'':'lock'} ${z?'froz':''}" data-i="${i}"><span class="n">€ ${g}</span>${svg(z?`<g style="filter:brightness(0)" opacity=".45">${s}</g>${CUBE}`:`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${z?'Breek mij!':o||g==GOAL?t:'???'}</h3></button>`}).join('')};paint5();
+const card=(i,fresh)=>{const[g,t,ro,f,s]=A[i],o=tot>=g,d=$('dlg');d.dataset.fresh=fresh?1:'';d.className=(o?'':'lock')+(fresh?' fresh':'');
  d.innerHTML=`<div class="p">${fresh?Array.from({length:36},(_,k)=>`<i class="cf" style="left:${(k*37)%100}%;background:${['#fff','#17110f','#b9ecf5','#ffc53d'][k%4]};animation-delay:${(k*.13)%1.6}s"></i>`).join('')+'<p>Vrijgespeeld!</p>':`<p>€ ${g}</p>`}${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3 id="dn">${o||g==GOAL?t:'???'}</h3><p>${o?`${ro}. ${f}`:`Nog ${eur(g-tot)} te gaan`}</p>${R[g]?`<p class="rw">Beloning: ${R[g]}</p>`:''}<button class="go" id="dx">${fresh?'Welkom in het team':'Sluiten'}</button></div>`;
  $('dx').onclick=()=>d.close();if(!d.open)d.showModal()};
-$('an').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)card(+b.dataset.i)});
+$('an').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)tot>=A[b.dataset.i][0]&&b.dataset.i>=seen?ice():card(+b.dataset.i)});
 $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
-let seen=+get('walrus-dieren',0)||0;const reveal=()=>{if(seen<open.length){card(seen++,true);put_('walrus-dieren',seen)}};
-$('dlg').addEventListener('close',()=>setTimeout(reveal,150));reveal();
+// Een vrijgespeeld dier zit in een ijsblok tot iemand het op dit toestel stukslaat. Zo mist Bas er nooit een.
+const ice=()=>{if(seen>=open.length)return;const i=seen,s=A[i][4],d=$('dlg'),n=open.length-seen;let hits=0;d.dataset.fresh='';d.className='frost';
+ d.innerHTML=`<div class="p"><button class="x" id="dx" aria-label="Later">×</button><h3 id="dn">Wie zit er vast?</h3><button id="cube" aria-label="Breek het ijs">${svg(`<g style="filter:brightness(0)" opacity=".5">${s}</g>${CUBE}<g id="crk" fill="none" stroke="#17110f" stroke-width="3" stroke-linejoin="round"></g>`)}</button><p id="icet">Tik 3 keer om het ijs te breken</p>${n>1?`<p>Nog ${n} ijsblokken te gaan</p>`:''}</div>`;
+ $('dx').onclick=()=>d.close();$('cube').onclick=()=>{hits++;const c=$('cube');$('crk').innerHTML=['<path d="M60 8 52 34 66 50 54 70"/>','<path d="M60 8 52 34 66 50 54 70 72 92 64 118M66 50 92 44 108 58M52 34 30 42 14 36"/>'][Math.min(1,hits-1)];c.classList.remove('hit1');c.getBoundingClientRect();c.classList.add('hit1');burst(d.querySelector('.p'),c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight/2,['#fff','#b9ecf5','#7cc6d2']);
+  if(hits<3){$('icet').textContent=hits==1?'Nog 2 keer!':'Nog 1 keer!';return}
+  c.disabled=true;setTimeout(()=>{seen=i+1;put_('walrus-dieren',seen);card(i,true);paint()},calm?0:320)};
+ if(!d.open)d.showModal()};
+$('dlg').addEventListener('close',()=>{if($('dlg').dataset.fresh){$('dlg').dataset.fresh='';setTimeout(ice,250)}});
+const thanks=()=>{const d=$('dlg');d.dataset.fresh='';d.className='frost';d.innerHTML=`<div class="p"><h3 id="dn">Dankzij jou!</h3>${svg(`<g style="filter:brightness(0)" opacity=".5">${A[open.length-1][4]}</g>${CUBE}`)}<p>Er is een nieuw dier vrij. Bas mag het ijs zelf breken, dus niets verklappen!</p><button class="go" id="dx">Beloofd</button></div>`;$('dx').onclick=()=>d.close();if(!d.open)d.showModal()};
+let asked=0;const reveal=()=>{if(!asked&&!$('dlg').open&&seen<open.length){asked=1;ice()}};
+$('icego').addEventListener('click',ice);if(!LIVE)reveal();
 
 const paint6=()=>{const ul=$('log');ul.innerHTML='';if(!rows.length)ul.innerHTML='<li style="display:block">0 - 0. Wie opent de score?</li>';
 [...rows].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).forEach(x=>{const li=document.createElement('li'),b=document.createElement('span'),t=document.createElement('span'),d=document.createElement('span');b.className='n';b.textContent='+ '+eur(x.eur);t.textContent=x.wie+(x.hoe?': '+x.hoe:'')+(x.paid?'':' (nog te storten)');const[y,m,q]=x.d.split('-');d.textContent=new Date(y,m-1,q).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});li.append(b,t,d);ul.append(li)});};paint6();
 // Inleg opslaan: meteen zichtbaar, daarna bevestigd door de kassa
-const paint=()=>{calc();paint1();paint2();paint3();paint4();paint5();paint6()};
-const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));paint()}return j};
-const load=()=>LIVE&&!wait_.length&&fetch(API).then(r=>r.json()).then(j=>{if(!wait_.length){take(j);if(!$('dlg').open)reveal()}}).catch(()=>{});
+const paint=()=>{calc();paint1();paint2();paint3();paint7();paint4();paint5();paint6()};
+const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){if(j.duels){duels=j.duels;put_('walrus-duels',JSON.stringify(duels))}remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));if(!wait_.length){calc();if(seen>open.length){seen=open.length;put_('walrus-dieren',seen)}}paint()}return j};
+const load=()=>LIVE&&!wait_.length&&fetch(API).then(r=>r.json()).then(j=>{if(!wait_.length){take(j);reveal()}}).catch(()=>{});
 load();document.addEventListener('visibilitychange',()=>document.hidden||load());
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const pay=async(btn,e)=>{const b=$(btn),id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),old=b.textContent;b.disabled=true;b.textContent='Even geduld';
+const pay=async(btn,e)=>{const b=$(btn),id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),old=b.textContent;b.disabled=true;b.textContent='Even geduld';const had=open.length;
  const w={d:today(),wie:e.wie,eur:FIX[e.hoe]&&e.wie!='Supporter'?FIX[e.hoe]:e.eur,hoe:e.hoe,id};wait_.push(w);paint();
  const send=()=>fetch(API,{method:'POST',body:JSON.stringify({...e,id})}).then(r=>r.json());let j;
  try{j=await send()}catch{try{j=await send()}catch{j={ok:false,fout:'Geen verbinding. Probeer het later opnieuw.'}}}
- wait_=wait_.filter(x=>x!=w);if(j.ok)take(j);else paint();b.disabled=false;b.textContent=j.ok?'Staat in de pot!':old;if(j.ok&&!$('dlg').open)reveal();return j};
+ wait_=wait_.filter(x=>x!=w);if(j.ok)take(j);else paint();b.disabled=false;b.textContent=j.ok?'Staat in de pot!':old;if(j.ok&&open.length>had&&!$('dlg').open)e.wie=='Bas'?ice():thanks();return j};
 const names=['dname','tname'];names.forEach(n=>{$(n).value=get('walrus-naam','');$(n).addEventListener('input',()=>{put_('walrus-naam',$(n).value);names.forEach(m=>{if(m!=n)$(m).value=$(n).value})})});
 
 // Basketspel: tik wanneer de walrus niet voor de bal staat
@@ -343,7 +366,7 @@ G.addEventListener('pointerup',shoot);G.addEventListener('keydown',e=>{if((e.key
 // Sparen
 const I=[['Matchdag','Bal','Je meters leggen € 1 in voor elke match waarin je scoort of een assist geeft.'],['Maandduel','Tijger','Met z’n drieën. De laatste legt € 2 in.'],['Nieuwe skill','Giraf','Leer een move of trickshot en stuur het filmpje. Je meters leggen € 2 in.'],['Dierenspot','Wolf','Bijzonder dier gezien? Stuur een foto en je meters leggen € 1 in.'],['Klusje','Gorilla','Hond uitlaten, auto wassen of iemand helpen.'],['Tweedehands','Zebra','Verkoop een game, boek of te kleine schoenen.'],['Cadeaugeld','Olifant','Een stukje van je verjaardags- of nieuwjaarsgeld.'],['Zomaar','Pinguïn','Losse muntjes over, of gewoon zin.']];
 $('ide').innerHTML=I.map(([t,p,d])=>`<button type="button" data-t="${t}" aria-pressed="false">${pic(p)}<b>${t}</b>${d}</button>`).join('');
-$('ide').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('why').value=b.dataset.t;$('why').dispatchEvent(new Event('input',{bubbles:true}));$('leg').scrollIntoView({behavior:calm?'auto':'smooth'})}});
+$('ide').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&duels&&b.dataset.t=='Maandduel')return void(location.hash='duels');if(b){$('why').value=b.dataset.t;$('why').dispatchEvent(new Event('input',{bubbles:true}));$('leg').scrollIntoView({behavior:calm?'auto':'smooth'})}});
 const legin=()=>{const y=$('why').value.trim(),t=I.map(x=>x[0]).find(t=>y.toLowerCase().startsWith(t.toLowerCase())),eur=+document.querySelector('[name=am]:checked').value;return{wie:document.querySelector('[name=by]:checked').value,hoe:t||'Zomaar',uitleg:t?y.slice(t.length).replace(/^[\s:,-]+/,''):y,eur}};
 const draw=()=>{const y=$('why').value.trim();let e=legin();if(FIX[e.hoe]){$('a'+FIX[e.hoe]).checked=true;e=legin()}$('msg').textContent=LIVE?(e.wie=='Bas'&&FIX[e.hoe]&&e.hoe!='Maandduel'?`€ ${e.eur} voor Bas, betaald door de meters (${e.hoe})`:`${e.wie} legt € ${e.eur} in (${e.hoe})`):`Missie Walrus: + € ${e.eur}${y?' ('+y+')':''}. Zetten jullie het op het scorebord?`;$('copy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje';document.querySelectorAll('#ide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==y))};
 $('by').addEventListener('change',draw);
