@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-5"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-6"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -55,12 +55,14 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 #next{color:#fff;font-weight:700;font-size:18px;text-align:right}
 #sea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:18px;color:#fff;text-decoration:none}
 #sea .cell{text-align:center}#sea .cell>svg{width:100%;height:auto}#sea b{font:italic 800 clamp(18px,1.9vw,24px)/1 var(--cond)}#sea .done b{color:#ffd9a8}
+#rew{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#rew li{background:#064a5d;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;font-weight:700;line-height:1.3}#rew svg{width:44px}#rew b{display:block;font:italic 800 26px/1 var(--cond);margin-bottom:3px}#rew .got{background:#ffc53d;color:var(--ink)}
+@media(max-width:700px){#rew{grid-template-columns:minmax(0,1fr);gap:8px}}
 .lane{position:relative;height:58px;margin-top:6px}.lane::before,.lane::after{content:"";position:absolute;left:0;top:34px;height:8px;background:radial-gradient(circle at 6px 4px,var(--c) 3.500px,transparent 4px) 0 0/16px 8px repeat-x}.lane::before{width:100%;--c:#4aa6b8}.lane::after{width:var(--p);--c:#fff}
 .lane svg{position:absolute;z-index:1;top:0;left:clamp(0px,calc(var(--p) - 34px),calc(100% - 50px));width:68px;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px) rotate(4deg)}}
 @media(max-width:640px){.top>div{flex-direction:column;align-items:start;gap:6px}#next{font-size:16px;flex:none}}
 @media(max-width:900px){#sea{grid-template-columns:repeat(6,minmax(0,1fr))}.lane{height:48px}.lane::before,.lane::after{top:27px}.lane svg{width:54px;left:clamp(-6px,calc(var(--p) - 27px),calc(100% - 42px))}}
 </style>
-<section class="score dark"><div class="in"><div class="top"><div><span class="n" id="tot"></span><span id="left"></span></div><span id="next"></span></div><a id="sea" href="#dieren"></a></div></section>
+<section class="score dark"><div class="in"><div class="top"><div><span class="n" id="tot"></span><span id="left"></span></div><span id="next"></span></div><a id="sea" href="#dieren"></a><ul id="rew" aria-label="Beloningen"></ul></div></section>
 
 <style>
 .hub{background:var(--ice);padding:clamp(20px,3vw,36px) max(4vw,16px) clamp(32px,5vw,56px)}
@@ -142,6 +144,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 <style>
 dialog{border:0;padding:0;background:var(--red);color:var(--ink);width:min(460px,92vw);max-height:92vh;overflow:hidden auto;text-align:center}dialog::backdrop{background:#17110fd9}dialog .p{padding:26px 24px 28px;display:grid;justify-items:center;gap:12px;position:relative}dialog.lock{background:var(--ink);color:#fff}
 dialog svg{width:min(270px,34vh)}dialog h3{font-size:clamp(46px,11vw,64px)}dialog p{font-weight:700;font-size:18px}dialog .go{background:var(--ink);color:#fff;margin-top:8px}dialog.lock .go{background:var(--red);color:var(--ink)}
+.rw{background:#ffc53d;color:var(--ink);padding:10px 14px}
 .fresh svg{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(0) rotate(-25deg)}}
 .cf{position:absolute;top:0;width:12px;height:18px;opacity:0;animation:fall 2.6s linear 2}@keyframes fall{0%{opacity:1;transform:translateY(-30px)}100%{opacity:1;transform:translateY(620px) rotate(720deg)}}
 </style>
@@ -184,9 +187,11 @@ $('gm').innerHTML=NAMES.map((t,i)=>`<label><input type="radio" name="gm" id="g${
 $('tot').textContent=eur(tot);$('left').textContent=tot>=GOAL?'Missie geslaagd!':'van € '+GOAL;
 $('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!';
 // Zeeroute: elk dier kleurt van onder naar boven in, de walrus zwemt mee
+const R={100:'Bas kiest het volgende duel',200:'We spreken af in het echt en plannen de keeper day',301:'We boeken samen de keeper day'},star=(on,t='')=>`<path ${t} d="M60 6 76 42 114 46 85 71 94 110 60 89 26 110 35 71 6 46 44 42Z" fill="${on?'#ff4d1f':'#ffc53d'}" stroke="#17110f" stroke-width="7" stroke-linejoin="round"/>`;
+$('rew').innerHTML=Object.entries(R).map(([g,t])=>`<li class="${tot>=g?'got':''}">${svg(star(tot>=g))}<span><b>€ ${g}</b>${t}${tot>=g?' (verdiend!)':''}</span></li>`).join('');
 const BUCKET='<path d="M26 50Q60-10 94 50" fill="none" stroke="#17110f" stroke-width="6"/><path d="M36 52 30 26 44 8 56 26 54 52ZM62 52 66 18 80 4 90 24 82 52Z" fill="#b9ecf5"/><path d="M22 50H98L88 114H32Z" fill="#ff4d1f"/><path d="M60 50H98L88 114H60Z" fill="#c9340c"/><path d="M22 50H98L96 62H24Z" fill="#fff8ea"/>';
 $('sea').innerHTML=A.map(([g,t,,,art],i)=>{const from=i?A[i-1][0]:0,f=Math.max(0,Math.min(1,(tot-from)/(g-from))),a=g==GOAL?BUCKET:art,here=(tot>=from&&tot<g)||(g==GOAL&&tot>=g);
-return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hidden="true"><path d="M-2 122 12 108H108L122 122 104 144 58 151 18 143Z" fill="#7cc6d2"/><path d="M-2 122 12 108H108L122 122 60 129Z" fill="#eef8fa"/><g style="filter:brightness(0)" opacity=".42">${a}</g><clipPath id="cp${i}"><rect x="-6" y="${118-118*f}" width="132" height="${118*f}"/></clipPath><g clip-path="url(#cp${i})">${a}</g></svg><b>€ ${g}</b><div class="lane" style="--p:${f*100}%">${here?pic('Walrus'):''}</div></div>`}).join('');
+return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hidden="true"><path d="M-2 122 12 108H108L122 122 104 144 58 151 18 143Z" fill="#7cc6d2"/><path d="M-2 122 12 108H108L122 122 60 129Z" fill="#eef8fa"/><g style="filter:brightness(0)" opacity=".42">${a}</g><clipPath id="cp${i}"><rect x="-6" y="${118-118*f}" width="132" height="${118*f}"/></clipPath><g clip-path="url(#cp${i})">${a}</g>${R[g]?star(f==1,'transform="translate(88 -2) scale(.32)"'):''}</svg><b>€ ${g}</b><div class="lane" style="--p:${f*100}%">${here?pic('Walrus'):''}</div></div>`}).join('');
 $('sea').setAttribute('aria-label',`${eur(tot)} van € ${GOAL} gespaard, ${open.length} van ${A.length} mijlpalen gehaald. Bekijk het team.`);
 
 const D=[['2027-01','Memory','Rode panda','Speel het spel op deze site. Minste beurten wint.'],['2027-02','Papierbak-basket','Bal','Tien worpen met een prop papier. Meeste raak wint.'],['2027-03','Dierenspot-race','Wolf','Eén weekend, zoveel mogelijk verschillende dieren op foto.'],['2027-04','Dierenquiz','Uil','Drie rondes op deze site. Meeste juiste antwoorden wint.'],['2027-05','Vrije worpen','Bal','Tien vrije worpen op film. De meters mogen dichterbij staan.'],['2027-06','Bekerflip','Pinguïn','Laat een beker ondersteboven landen. Verste afstand wint.'],['2027-07','Dierengeluiden','Gorilla','Doe vijf dieren na in spraakberichtjes. Meeste geraden wint.'],['2027-08','Trickshot','Tijger','Eén filmpje, om het even wat. De familie stemt.'],['2027-09','Grote finale','Walrus','Voedertijd, Dierenquiz en Memory. Best of three.']];
@@ -206,7 +211,7 @@ $('big').addEventListener('click',()=>{const b=$('big');b.classList.remove('nod'
 // Het team: kaarten en onthulling
 $('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g;return `<button class="c ${o?'':'lock'}" data-i="${i}"><span class="n">€ ${g}</span>${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${o||g==GOAL?t:'???'}</h3></button>`}).join('');
 const card=(i,fresh)=>{const[g,t,ro,f,s]=A[i],o=tot>=g,d=$('dlg');d.className=(o?'':'lock')+(fresh?' fresh':'');
- d.innerHTML=`<div class="p">${fresh?Array.from({length:36},(_,k)=>`<i class="cf" style="left:${(k*37)%100}%;background:${['#fff','#17110f','#b9ecf5','#ffc53d'][k%4]};animation-delay:${(k*.13)%1.6}s"></i>`).join('')+'<p>Vrijgespeeld!</p>':`<p>€ ${g}</p>`}${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3 id="dn">${o||g==GOAL?t:'???'}</h3><p>${o?`${ro}. ${f}`:`Nog ${eur(g-tot)} te gaan`}</p><button class="go" id="dx">${fresh?'Welkom in het team':'Sluiten'}</button></div>`;
+ d.innerHTML=`<div class="p">${fresh?Array.from({length:36},(_,k)=>`<i class="cf" style="left:${(k*37)%100}%;background:${['#fff','#17110f','#b9ecf5','#ffc53d'][k%4]};animation-delay:${(k*.13)%1.6}s"></i>`).join('')+'<p>Vrijgespeeld!</p>':`<p>€ ${g}</p>`}${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3 id="dn">${o||g==GOAL?t:'???'}</h3><p>${o?`${ro}. ${f}`:`Nog ${eur(g-tot)} te gaan`}</p>${R[g]?`<p class="rw">Beloning: ${R[g]}</p>`:''}<button class="go" id="dx">${fresh?'Welkom in het team':'Sluiten'}</button></div>`;
  $('dx').onclick=()=>d.close();if(!d.open)d.showModal()};
 $('an').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)card(+b.dataset.i)});
 $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
