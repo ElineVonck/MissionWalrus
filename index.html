@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-4"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-5"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -190,7 +190,7 @@ return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hid
 $('sea').setAttribute('aria-label',`${eur(tot)} van € ${GOAL} gespaard, ${open.length} van ${A.length} mijlpalen gehaald. Bekijk het team.`);
 
 const D=[['2027-01','Memory','Rode panda','Speel het spel op deze site. Minste beurten wint.'],['2027-02','Papierbak-basket','Bal','Tien worpen met een prop papier. Meeste raak wint.'],['2027-03','Dierenspot-race','Wolf','Eén weekend, zoveel mogelijk verschillende dieren op foto.'],['2027-04','Dierenquiz','Uil','Drie rondes op deze site. Meeste juiste antwoorden wint.'],['2027-05','Vrije worpen','Bal','Tien vrije worpen op film. De meters mogen dichterbij staan.'],['2027-06','Bekerflip','Pinguïn','Laat een beker ondersteboven landen. Verste afstand wint.'],['2027-07','Dierengeluiden','Gorilla','Doe vijf dieren na in spraakberichtjes. Meeste geraden wint.'],['2027-08','Trickshot','Tijger','Eén filmpje, om het even wat. De familie stemt.'],['2027-09','Grote finale','Walrus','Voedertijd, Dierenquiz en Memory. Best of three.']];
-const P=['Bas','Eline','Zus'];
+const P=['Bas','Eline','Julie'];
 const mn=k=>{const[y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString('nl-BE',{month:'long'})},td=new Date(),ym=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0'),cur=D.find(d=>d[0]>=ym)||D[D.length-1],W=w=>Object.values(wins).filter(x=>x==w).length;
 $('now').innerHTML=`${pic(cur[2])}<div><p>${cur[0]==ym?'Duel van de maand':'Volgend duel'}: ${mn(cur[0])}</p><h3>${cur[1]}</h3><p>${cur[3]}</p></div><div id="vs">${P.map(p=>`<div><span class="n">${W(p)}</span>${p}</div>`).join('')}</div>`;
 $('du').innerHTML=D.map(d=>`<article class="${d==cur?'cur':''}">${pic(d[2])}<div><p class="m">${mn(d[0])}</p><h3>${d[1]}</h3><p>${d[3]}</p>${wins[d[0]]?`<p class="m">Gewonnen door ${wins[d[0]]}</p>`:''}</div></article>`).join('');
