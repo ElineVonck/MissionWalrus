@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-20"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-21"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -105,7 +105,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 .ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch span{display:grid;place-items:center;min-height:48px;padding:0 16px;background:var(--ice);color:var(--ink);font:italic 800 24px var(--cond)}.ch input:checked+span{background:var(--ink);color:#fff}
 #wl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:14px 0}#wl .ch span{background:#fff}#wl .ch input:checked+span{background:var(--ink)}#rule{flex:1 1 300px;font-weight:700}
 #stage{background:var(--ink);color:#fff;padding:clamp(14px,3vw,36px);min-height:min(76vh,760px);display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(14px,2.4vh,24px)}
-#stage,#court{scroll-margin-top:90px}#stage>*{max-width:100%}#stage h3{font-size:clamp(38px,6vw,68px)}#stage p{max-width:34em;font-size:19px}#stage .hud{display:flex;gap:36px;font:italic 800 30px/1 var(--cond)}#stage .go{font-size:22px;min-height:60px;padding:10px 40px}
+#stage{scroll-margin-top:90px}#stage>*{max-width:100%}#stage h3{font-size:clamp(38px,6vw,68px)}#stage p{max-width:34em;font-size:19px}#stage .hud{display:flex;gap:36px;font:italic 800 30px/1 var(--cond)}#stage .go{font-size:22px;min-height:60px;padding:10px 40px}
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(820px,100%)}.opt button{background:var(--ice);color:var(--ink);border:0;min-height:76px;padding:8px 12px;font-weight:700;font-size:20px}.opt .ok{background:#7be08a}.opt .no{background:#ff9a80}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(66vh,720px,100%)}.mem button{aspect-ratio:1;border:0;background:var(--red);padding:8%;font:italic 800 42px var(--cond);color:var(--ink)}.mem .up{background:var(--ice)}.mem .hit{background:#7be08a}.mem svg{width:100%}
 .zoo{position:relative;width:100%;height:min(50vh,430px);overflow:hidden;background:linear-gradient(#b9ecf5 0 62%,#f7bd58 62%);touch-action:manipulation}.zoo>*{position:absolute}
@@ -143,23 +143,12 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 #ft,#mt,#qn{white-space:nowrap}.pips{display:flex;gap:4px}.pips i{width:clamp(9px,2.4vw,20px);height:20px;background:#4a3a34;transform:skewX(-12deg)}.pips .on{background:#ffc53d}
 .face svg{width:min(38vh,300px)}.w{background:#fff;color:var(--ink);padding:12px 16px;overflow-wrap:anywhere}.two2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#stage .alt{background:var(--ice)}
 #tab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px;font-weight:700}#tab p{flex:1 1 260px}#tab button{background:var(--ink);color:#fff}
-#goal{width:100%;height:auto;max-height:76vh;background:var(--red);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#court{border:6px solid var(--ink)}
 .sw{animation:sw .4s;transform-box:fill-box;transform-origin:50% 0}@keyframes sw{40%{transform:scale(.8,1.25)}}
 .play{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding:12px 16px;font-weight:700}
 </style>
 <section class="v games" data-v="spelen" hidden><div class="in"><div class="pick" id="gm"></div>
 <div id="wl"><div class="ch" id="who" hidden><label><input type="radio" name="who" id="w1" value="team" checked><span>Bas</span></label><label><input type="radio" name="who" id="w2" value="sup"><span>Supporter</span></label><label><input type="radio" name="who" id="w3" value="met"><span>Meters</span></label></div><p id="rule"></p></div>
-<div id="stage"></div><div id="court" hidden><svg id="goal" viewBox="60 20 680 420" tabindex="0" role="button" aria-label="Basketspel. Klik of druk op Enter om te schieten wanneer de walrus niet in de weg staat.">
-<circle cx="400" cy="188" r="164" fill="#e8400f"/>
-<path d="M-900 330H1700V460H-900Z" fill="#c9340c"/><path d="M-900 330H1700" stroke="#fff" stroke-width="5"/><path d="M255 460 305 330H495L545 460" fill="#7d1f06" stroke="#fff" stroke-width="5"/>
-<path d="M388 60H412V330H388Z" fill="#17110f"/><path d="M285 34H515V170H285Z" fill="#fff" stroke="#17110f" stroke-width="8"/><path d="M400 34H515V170H400Z" fill="#dceef2"/><path d="M285 34H515V170H285ZM358 88H442V150H358Z" fill="none" stroke="#17110f" stroke-width="7"/>
-<ellipse cx="400" cy="166" rx="44" ry="9" fill="none" stroke="#17110f" stroke-width="7"/>
-<g id="kp"><path d="M-46 52-104-14-84-32-26 26ZM46 52 104-14 84-32 26 26Z" fill="#6a3222"/><path d="M-106-10-126-44-112-66-92-60-78-30ZM106-10 126-44 112-66 92-60 78-30Z" fill="#8a4630"/>
-<path d="M-54 28 54 28 68 160H-68Z" fill="#12a0bd"/><path d="M0 28H54L68 160H0Z" fill="#0b7f97"/><path d="M-54 28-38 28-44 160H-68ZM54 28 38 28 44 160H68Z" fill="#17110f"/><use href="#wh" y="-6"/></g>
-<g id="ball"><circle r="25" fill="#ffab2e"/><path d="M0-25A25 25 0 0 1 0 25Z" fill="#f08c12"/><path d="M-25 0H25M0-25V25M-17-18Q-4 0-17 18M17-18Q4 0 17 18" fill="none" stroke="#17110f" stroke-width="3"/><circle r="25" fill="none" stroke="#17110f" stroke-width="3"/></g>
-<g id="hoop" fill="none"><path id="nt" d="M358 170 374 216M378 174 386 218M400 176V219M422 174 414 218M442 170 426 216M361 180 386 200 412 218M439 180 414 200 388 218M372 212 395 190 420 176M428 212 405 190 380 176" stroke="#fff" stroke-width="3.500"/><path d="M356 166Q360 176 400 177 440 176 444 166" stroke="#17110f" stroke-width="8"/></g>
-</svg><div class="play"><span id="say" aria-live="polite">Tik om te schieten als de walrus even opzij is.</span><span id="rec">Raak: 0</span></div></div>
-<div id="tab" hidden><p id="tmsg"></p><input id="tname" class="live nm" maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam"><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
+<div id="stage"></div><div id="tab" hidden><p id="tmsg"></p><input id="tname" class="live nm" maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam"><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
 
 <style>
 .cards{background:var(--ice)}#an{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -255,7 +244,7 @@ const Z=A.slice(0,-1),pic=t=>svg(EX[t]||Z.find(a=>a[1]==t)[4]);
 // Kassa: webadres van het Google-script. Leeg = enkel berichtjes kopiëren.
 const API='https://script.google.com/macros/s/AKfycbxWVwxYSmzA6Uw__VlOsYPbaxDZ3dhNTT7uvTehqP_IjrKznvNLCLCaDLTxOAG-pEeZ5A/exec';
 const LIVE=!!API&&(location.hostname.endsWith('github.io')||location.hostname=='localhost');if(LIVE)document.documentElement.classList.add('is-live');
-const FIX={Matchdag:1,Maandduel:2,'Nieuwe skill':2,Dierenspot:1,Voedertijd:1,Dierenquiz:1,Dierenquiz:1,Memory:1,Voetbal:1};
+const FIX={Matchdag:1,Maandduel:2,'Nieuwe skill':2,Dierenspot:1,Voedertijd:1,Dierenquiz:1,Dierenquiz:1,Memory:1,Voetbal:1,Basket:1};
 let srv=0;
 const cost=e=>e.hoe=='Maandduel'&&e.wie=='Bas'?1:FIX[e.hoe];
 let remote=[],wait_=[],rows,tot,open,nxt,duels=null,seen=+get('walrus-dieren',0)||0;try{remote=LIVE&&JSON.parse(get('walrus-kassa','[]'))||[]}catch{}
@@ -287,7 +276,7 @@ const MORE={'2027-01':['Deze site',['Speel drie potjes Memory.','Neem een scherm
 '2027-06':['Een plastic beker en een meetlint',['Gooi de beker zo dat hij ondersteboven landt.','Je krijgt 5 pogingen. Film ze allemaal.','Meet de afstand van je beste geslaagde worp.'],'Verste geslaagde worp wint.',0],
 '2027-07':['Je stem',['Neem vijf dierengeluiden op in spraakberichtjes.','Stuur ze door zonder te zeggen welk dier het is.','De andere twee raden.'],'Eén punt per geluid dat juist geraden wordt. Meeste punten wint.',0],
 '2027-08':['Een voorwerp naar keuze en iemand die filmt',['Bedenk een trickshot en oefen zoveel je wil.','Film je beste poging.','Stuur alle drie de filmpjes naar de familie.'],'De familie stemt. Op jezelf stemmen mag niet.',0],
-'2027-09':['Deze site en een videogesprek',['Speel alle drie Voedertijd op niveau 1: langste reeks wint.','Speel de Dierenquiz: meeste juist wint.','Speel Memory: minste beurten wint.'],'Eén punt per spel. Gelijk? Basket beslist: wie scoort eerst drie keer?',1]};
+'2027-09':['Deze site en een videogesprek',['Speel alle drie Voedertijd op niveau 1: langste reeks wint.','Speel de Dierenquiz: meeste juist wint.','Speel Memory: minste beurten wint.'],'Eén punt per spel. Gelijk? Basket op niveau 1 beslist.',1]};
 const mn=k=>{const[y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString('nl-BE',{month:'long'})},td=new Date(),ym=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0');try{duels=LIVE?JSON.parse(get('walrus-duels','null')):null}catch{}
 const won=k=>(duels&&duels[k])||wins[k];let cur;
 const paint7=()=>{cur=D.find(d=>!won(d[0])&&d[0]<=ym)||D.find(d=>!won(d[0]))||D[D.length-1];const late=cur[0]<ym&&!won(cur[0]),W=w=>D.filter(d=>won(d[0])==w).length,can=duels&&cur[0]<=ym&&!won(cur[0]);
@@ -338,7 +327,7 @@ let fed=0;const throwFish=x0=>{const T=$('toss'),hd=$('big').querySelector('.hd'
     go('lid',[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:1250,delay:420,fill:'none'});
     go('tng',[{opacity:1,transform:'rotate(-88deg) scaleY(.2)'},{opacity:1,transform:'rotate(-74deg) scaleY(1.25)',offset:.18},{opacity:1,transform:'rotate(0deg) scaleY(1.05)',offset:.5},{opacity:1,transform:'rotate(74deg) scaleY(1.25)',offset:.82},{opacity:1,transform:'rotate(88deg) scaleY(.2)'}],{duration:950,delay:520,fill:'none',easing:'ease-in-out'})}}}};
 $('big').addEventListener('click',e=>{let x=690;if(e.clientX){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('big').getScreenCTM().inverse());x=Math.max(-300,Math.min(1200,Math.abs(p.x-362)<90?690:p.x))}throwFish(x)});
-for(const i of['big','goal'])$(i).addEventListener('mousedown',e=>e.preventDefault());
+for(const i of['big'])$(i).addEventListener('mousedown',e=>e.preventDefault());
 $('big').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();throwFish(690)}});
 
 // Het team: kaarten en onthulling
@@ -364,16 +353,16 @@ const paint6=()=>{const ul=$('log');ul.innerHTML='';if(!rows.length)ul.innerHTML
 [...rows].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).forEach(x=>{const li=document.createElement('li'),b=document.createElement('span'),t=document.createElement('span'),d=document.createElement('span');b.className='n';b.textContent='+ '+eur(x.eur);t.textContent=x.wie+(x.hoe?': '+x.hoe:'')+(x.paid?'':' (nog te storten)');const[y,m,q]=x.d.split('-');d.textContent=new Date(y,m-1,q).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});li.append(b,t,d);ul.append(li)});};paint6();
 // Inleg opslaan: meteen zichtbaar, daarna bevestigd door de kassa
 const paintB=()=>{const l=Math.max(0,left_());$('budget').textContent=l?`Deze maand kan Bas nog ${eur(l)} verdienen bij zijn meters.`:'De pot van de meters is op voor deze maand. Klusjes en eigen spaargeld tellen altijd mee!'};
-const paint=()=>{calc();paintB();paint1();paint2();paint3();paint7();paint4();paint5();paint6();stat();if(!$('beg').classList.contains('yay')&&!wait_.length)sup();if(S.classList.contains('whome')&&game()!=3)home()};
+const paint=()=>{calc();paintB();paint1();paint2();paint3();paint7();paint4();paint5();paint6();stat();if(!$('beg').classList.contains('yay')&&!wait_.length)sup();if(S.classList.contains('whome'))home()};
 const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){srv=j.versie||0;if(j.duels){duels=j.duels;put_('walrus-duels',JSON.stringify(duels))}remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));if(!wait_.length){calc();if(seen>open.length){seen=open.length;put_('walrus-dieren',seen)}}paint()}return j};
 const load=()=>LIVE&&!wait_.length&&fetch(API).then(r=>r.json()).then(j=>{if(!wait_.length){take(j);reveal()}}).catch(()=>{});
 load();document.addEventListener('visibilitychange',()=>document.hidden||load());
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // Limieten voor wat de meters betalen (zelfde regels als in de kassa)
-const WEEK={Voedertijd:1,Dierenquiz:1,Memory:1,Voetbal:1,Matchdag:2,Dierenspot:1},MONTH={'Nieuwe skill':1},CAP=18;
+const WEEK={Voedertijd:1,Dierenquiz:1,Memory:1,Voetbal:1,Basket:1,Matchdag:2,Dierenspot:1},MONTH={'Nieuwe skill':1},CAP=18;
 const mon=k=>{const[y,m,d]=k.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);return x.toISOString().slice(0,10)};
 const mine=()=>rows.filter(x=>x.wie=='Bas'&&FIX[x.hoe]&&x.hoe!='Maandduel'),left_=()=>CAP-mine().filter(x=>x.d.slice(0,7)==today().slice(0,7)).reduce((t,x)=>t+x.eur,0);
-const limit=e=>{if(e.wie!='Bas'||!FIX[e.hoe]||e.hoe=='Maandduel')return'';if(e.hoe=='Voetbal'&&srv<5)return'Voetbal telt binnenkort mee voor de pot. Oefen alvast!';const t=today(),h=e.hoe,z=mine().filter(x=>x.hoe==h);
+const limit=e=>{if(e.wie!='Bas'||!FIX[e.hoe]||e.hoe=='Maandduel')return'';if((e.hoe=='Voetbal'||e.hoe=='Basket')&&srv<5)return`${e.hoe} telt binnenkort mee voor de pot. Oefen alvast!`;const t=today(),h=e.hoe,z=mine().filter(x=>x.hoe==h);
  if(WEEK[h]&&z.filter(x=>mon(x.d)==mon(t)).length>=WEEK[h])return`${h} telde deze week al ${WEEK[h]>1?WEEK[h]+' keer ':''}mee. Volgende week kan het opnieuw.`;
  if(MONTH[h]&&z.filter(x=>x.d.slice(0,7)==t.slice(0,7)).length>=MONTH[h])return`${h} telde deze maand al mee. Volgende maand kan het opnieuw.`;
  return left_()<=0?'De pot van de meters is op voor deze maand. Volgende maand kan het opnieuw.':''};
@@ -385,28 +374,7 @@ const pay=async(btn,e)=>{const stop=limit(e);if(stop)return{ok:false,fout:stop};
 paintB();
 const names=['dname','tname'];names.forEach(n=>{$(n).value=get('walrus-naam','');$(n).addEventListener('input',()=>{put_('walrus-naam',$(n).value);names.forEach(m=>{if(m!=n)$(m).value=$(n).value})})});
 
-// Basketspel: tik wanneer de walrus niet voor de bal staat
-const G=$('goal'),K=$('kp'),B=$('ball'),NT=$('nt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,spots=[400,235,565];
-let kx=300,dir=1,made=0,sp=0,bx=400,shot=null,wait=0,last=0;
-const put=(x,y,s,r=0)=>B.setAttribute('transform',`translate(${x} ${y}) scale(${s}) rotate(${r})`),keep=(up=0)=>K.setAttribute('transform',`translate(${kx} ${318-up})`);
-put(bx,408,1);keep();
-const yes=['Swish!','Boven de slagtanden!','Raak!','Niets dan net!'],no=['Geblokt!','Flipper ertussen!','Te goed gelezen door de walrus.'];
-const shoot=()=>{if(!shot&&!wait)shot={t:0,x:bx,b:0}};
-const done=()=>{if(!shot.b){made++;$('rec').textContent='Raak: '+made;NT.setAttribute('class','');NT.getBoundingClientRect();NT.setAttribute('class','sw')}
- const l=shot.b?no:yes;$('say').textContent=l[Math.floor(Math.random()*l.length)];shot=null;wait=650};
-const tick=t=>{const dt=Math.min(40,t-last||16);last=t;if(!G.getClientRects().length)return void requestAnimationFrame(tick);
- if(!calm&&!(shot&&shot.b)){kx+=dir*dt*.17;if(kx>590)dir=-1;if(kx<210)dir=1}
- if(shot){shot.t+=dt;const q=shot.t;
-  if(shot.b){const p=Math.min(1,(q-shot.b)/420);put(shot.bx+shot.s*170*p,shot.by-40*p+230*p*p,.9,p*400);keep(26*(1-p));if(p==1)done()}
-  else{const p=Math.min(1,q/700),x=shot.x+(400-shot.x)*p,y=(1-p)*(1-p)*408-2*p*(1-p)*90+p*p*140;
-   keep(26*Math.sin(Math.min(1,q/420)*3.14));
-   if(p<1){put(x,y,1-.3*p,p*-360);if(p>.13&&p<.24&&Math.abs(kx-x)<104)Object.assign(shot,{b:q,bx:x,by:y,s:x<kx?-1:1})}
-   else{const d=Math.min(1,(q-700)/260);put(400,140+110*d,.7,d*60);if(d==1)done()}}}
- else{keep();if(wait){wait=Math.max(0,wait-dt);if(!wait){bx=spots[++sp%3];put(bx,408,1);if(calm)kx=[300,560,240,480][sp%4]}}}
- requestAnimationFrame(tick)};requestAnimationFrame(tick);
-G.addEventListener('pointerup',shoot);G.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&!e.repeat){e.preventDefault();shoot()}});
-
-
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Sparen
 const I=[['Matchdag','Bal','Je meters leggen € 1 in voor een match waarin je scoort of een assist geeft. Twee keer per week.'],['Maandduel','Tijger','Met z’n drieën. De verliezer betaalt: Bas € 1, een meter € 2.'],['Nieuwe skill','Giraf','Leer een move of trickshot en stuur het filmpje. Je meters leggen € 2 in. Eén keer per maand.'],['Dierenspot','Wolf','Bijzonder dier gezien? Stuur een foto en je meters leggen € 1 in. Eén keer per week.'],['Klusje','Gorilla','Hond uitlaten, auto wassen of iemand helpen.'],['Tweedehands','Zebra','Verkoop een game, boek of te kleine schoenen.'],['Cadeaugeld','Olifant','Een stukje van je verjaardags- of nieuwjaarsgeld.'],['Zomaar','Pinguïn','Losse muntjes over, of gewoon zin.']];
 $('ide').innerHTML=I.map(([t,p,d])=>`<button type="button" data-t="${t}" aria-pressed="false">${pic(p)}<b>${t}</b>${d}</button>`).join('');
@@ -434,13 +402,12 @@ $('dam').addEventListener('change',sup);sup();
 
 // Dierenspelen. Er wordt niets automatisch betaald: een supporter vraagt achteraf een betaalverzoek.
 const S=$('stage'),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-const HOW=['Gooi elk dier het juiste eten toe. Voer er 15 voor de tijd op is. Vijf op rij geeft extra tijd, een foutje kost tijd. De walrus telt dubbel!','Vijf dierenvragen. Vier juist is gewonnen.','Vind de 6 paren in hoogstens 13 beurten.','','Tik in de goal om te schieten. Speel de verdedigers uit en verschalk de walrus voor de tijd om is.'];
+const HOW=['Gooi elk dier het juiste eten toe. Voer er 15 voor de tijd op is. Vijf op rij geeft extra tijd, een foutje kost tijd. De walrus telt dubbel!','Vijf dierenvragen. Vier juist is gewonnen.','Vind de 6 paren in hoogstens 13 beurten.','Tik op het veld waar je wil schieten. Zoek een vrije plek tussen de verdedigers en let op de walrus onder de ring.','Tik in de goal om te schieten. Speel de verdedigers uit en verschalk de walrus voor de tijd om is.'];
 let turns=+get('walrus-beurten',0)||0,run=0,timer;
 const who=()=>document.querySelector('[name=who]:checked').value,game=()=>+document.querySelector('[name=gm]:checked').value;
-const tab=()=>{const t=who()=='sup',b=game()==3;$('wl').hidden=!b;$('tab').hidden=b||!turns;$('tmsg').textContent=LIVE?`Jij speelde ${turns} ${turns==1?'beurt':'beurten'}: € ${turns} voor de pot.`:`Hoi! Ik speelde ${turns} ${turns==1?'beurt':'beurten'} voor Missie Walrus en geef € ${turns} aan de pot. Sturen jullie mij een betaalverzoek?`;$('tcopy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje';
- $('rule').textContent='Gratis voor iedereen, gewoon om te oefenen.'};
+const tab=()=>{const t=who()=='sup';$('wl').hidden=true;$('tab').hidden=!turns;$('tmsg').textContent=LIVE?`Jij speelde ${turns} ${turns==1?'beurt':'beurten'}: € ${turns} voor de pot.`:`Hoi! Ik speelde ${turns} ${turns==1?'beurt':'beurten'} voor Missie Walrus en geef € ${turns} aan de pot. Sturen jullie mij een betaalverzoek?`;$('tcopy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje'};
 const save=()=>{put_('walrus-beurten',turns);tab()};
-const home=()=>{run++;clearInterval(timer);const g=game();S.hidden=g==3;$('court').hidden=g!=3;S.classList.toggle('whome',g!=3);if(g==3)return;S.innerHTML=`<div class="face">${pic(ICON[g])}</div><h3>${NAMES[g]}</h3><p>${HOW[g]}</p>${g==0||g==4?`<div class="lvs" role="group" aria-label="Niveau">${(g?SL.map(l=>`${l[0]} goals, ${l[1]} sec`):LV.map(([c,t])=>`${c} keuzes, ${t} sec`)).map((t,k)=>{const top=g?slvl:lvl,now=g?splay:plays;return`<button data-l="${k+1}" ${k+1>top?'disabled':''} aria-pressed="${now==k+1}"><b>${k+1}</b>${k+1>top?'Op slot':t}</button>`}).join('')}</div>`:''}<p class="ask">Wie speelt er?</p><div class="whos">${[['w1','go','Bas',['Leeuw'],'Gratis',LIVE&&limit({wie:'Bas',hoe:NAMES[g]})?'Telt nu niet mee, oefenen mag':'Win € 1 voor de pot'],['w2','gosup','Supporter',['Pinguïn'],'€ 1 per beurt','Gaat helemaal naar de pot'],['w3','gomet','Eline of Julie',['Giraf','Zebra'],'Gratis','Voor het duel, telt niet mee']].map(([w,id,n,p,a,b])=>`<button id="${id}" data-w="${w}"><span class="ic">${p.map(pic).join('')}</span><b>${n}</b><em>${a}</em><span>${b}</span></button>`).join('')}</div>`;if(g==0||g==4)S.querySelector('.lvs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){if(g)splay=+b.dataset.l;else plays=+b.dataset.l;home()}};S.querySelector('.whos').onclick=e=>{const c=e.target.closest('button');if(!c)return;choose(c.dataset.w);if(who()=='sup'){turns++;save()}S.classList.remove('whome');[feed,quiz,memo,0,soccer][g](++run);S.scrollIntoView({behavior:calm?'auto':'smooth'})}};
+const home=()=>{run++;clearInterval(timer);const g=game();S.classList.add('whome');S.innerHTML=`<div class="face">${pic(ICON[g])}</div><h3>${NAMES[g]}</h3><p>${HOW[g]}</p>${LEV[g]?`<div class="lvs" role="group" aria-label="Niveau">${LEV[g].t().map((t,k)=>{const top=LEV[g].top(),now=LEV[g].now();return`<button data-l="${k+1}" ${k+1>top?'disabled':''} aria-pressed="${now==k+1}"><b>${k+1}</b>${k+1>top?'Op slot':t}</button>`}).join('')}</div>`:''}<p class="ask">Wie speelt er?</p><div class="whos">${[['w1','go','Bas',['Leeuw'],'Gratis',LIVE&&limit({wie:'Bas',hoe:NAMES[g]})?'Telt nu niet mee, oefenen mag':'Win € 1 voor de pot'],['w2','gosup','Supporter',['Pinguïn'],'€ 1 per beurt','Gaat helemaal naar de pot'],['w3','gomet','Eline of Julie',['Giraf','Zebra'],'Gratis','Voor het duel, telt niet mee']].map(([w,id,n,p,a,b])=>`<button id="${id}" data-w="${w}"><span class="ic">${p.map(pic).join('')}</span><b>${n}</b><em>${a}</em><span>${b}</span></button>`).join('')}</div>`;if(LEV[g])S.querySelector('.lvs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){LEV[g].set(+b.dataset.l);home()}};S.querySelector('.whos').onclick=e=>{const c=e.target.closest('button');if(!c)return;choose(c.dataset.w);if(who()=='sup'){turns++;save()}S.classList.remove('whome');[feed,quiz,memo,hoops,soccer][g](++run);S.scrollIntoView({behavior:calm?'auto':'smooth'})}};
 const over=(win,txt)=>{S.classList.remove('whome');run++;clearInterval(timer);const sup=who()=='sup',met=who()=='met',g=NAMES[game()];S.innerHTML=`${win?`<div class="party">${(p=>[p[0],p[1],ICON[game()],p[2],p[3]])(mix(Z.map(a=>a[1]).filter(n=>n!=ICON[game()]))).map(n=>`<div>${pic(n)}</div>`).join('')}</div>`:`<div class="face">${pic(ICON[game()])}</div>`}<h3>${win?'Gewonnen!':'Net niet'}</h3><p>${txt}</p>${sup?`<p>Bedankt voor je € 1!${LIVE?' Zet hem hieronder in de pot als je klaar bent.':''}</p>`:met?(win?'<p>Neem een schermfoto voor het duel!</p>':''):win&&LIVE&&limit({wie:'Bas',hoe:g})?`<p>${limit({wie:'Bas',hoe:g})}</p>`:win?`<p class="w" id="wmsg">${LIVE?'Dat is € 1 voor de pot, betaald door de meters.':`Missie Walrus: gewonnen met ${g}! Leggen jullie € 1 in de pot?`}</p>`:''}<div class="two2">${win&&!sup&&!met&&!(LIVE&&limit({wie:'Bas',hoe:g}))?'<button class="go" id="wcopy">'+(LIVE?'Claim € 1 van je meters':'Kopieer berichtje')+'</button>':''}<button class="go alt" id="again">Nog eens</button></div>`;if($('wcopy')){if(LIVE)$('wcopy').onclick=async()=>{const j=await pay('wcopy',{wie:'Bas',hoe:g,eur:1});if(!$('wmsg'))return;if(j.ok){$('wmsg').textContent='Gelukt! Er staat € 1 extra in de pot.';$('wcopy').remove()}else fail('wmsg',j)};else copier('wcopy','wmsg')}$('again').onclick=home};
 const F={Vis:['Pinguïn','Zeehond'],Vlees:['Leeuw','Tijger','Wolf','IJsbeer'],Bamboe:['Rode panda','Reuzenpanda'],Hooi:['Zebra','Olifant','Kameel'],Schelpen:['Walrus','Zeeotter'],Muizen:['Uil','Slang'],Insecten:['Egel','Kikker','Vleermuis'],Eucalyptus:['Koala'],Acaciablad:['Giraf'],Eikels:['Eekhoorn'],Groenten:['Gorilla','Konijn']};
 const EAT={Vis:['#3aa3bd','<path d="M6 62 34 34 74 34 92 54 116 30 110 62 116 94 92 72 74 90 34 90Z" fill="#3aa3bd"/><path d="M6 62H92L74 90H34Z" fill="#1f7e97"/><path d="M50 34 62 14 78 34Z" fill="#1f7e97"/><path d="M34 34 42 62 34 90" fill="none" stroke="#17110f" stroke-width="4"/><circle cx="25" cy="54" r="5" fill="#17110f"/>'],
@@ -593,6 +560,40 @@ function soccer(id){const lv=splay,[GO,secs,nd,vd,vk]=SL[lv-1],X1=190,X2=610,Y1=
  at(B2,bx,470);requestAnimationFrame(tick);
  G2.addEventListener('mousedown',e=>e.preventDefault());G2.addEventListener('pointerdown',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(G2.getScreenCTM().inverse());kick(q.x,q.y)});
  G2.addEventListener('keydown',e=>{const m={ArrowLeft:[-28,0],ArrowRight:[28,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(m){e.preventDefault();ax=Math.max(X1+12,Math.min(X2-12,ax+m[0]));ay=Math.max(Y1+10,Math.min(Y2-14,ay+m[1]));$('saim').setAttribute('visibility','visible');at($('saim'),ax,ay)}else if((e.key=='Enter'||e.key==' ')&&!e.repeat){e.preventDefault();kick(ax,ay)}})}
+// Basket: [raak, seconden, verdedigers, snelheid verdediging, snelheid walrus]
+const HL=[[5,30,3,130,95],[6,30,3,165,115],[7,30,4,180,135],[8,30,4,215,155],[9,30,5,230,175]];let hlvl=Math.min(5,Math.max(1,+get('walrus-basket',1)||1)),hplay=hlvl;
+const LEV={0:{t:()=>LV.map(([c,t])=>`${c} keuzes, ${t} sec`),top:()=>lvl,now:()=>plays,set:v=>plays=v},3:{t:()=>HL.map(l=>`${l[0]} raak, ${l[1]} sec`),top:()=>hlvl,now:()=>hplay,set:v=>hplay=v},4:{t:()=>SL.map(l=>`${l[0]} goals, ${l[1]} sec`),top:()=>slvl,now:()=>splay,set:v=>splay=v}};
+function hoops(id){const lv=hplay,[GO,secs,nd,vd,vk]=HL[lv-1];let left=secs,ok=0,shot=null,rest=0,px=250,last=0,kx=300,kd=1;
+ const names=mix(['Gorilla','IJsbeer','Olifant','Giraf','Tijger','Wolf','Zebra','Reuzenpanda']),D2=Array.from({length:nd},(_,i)=>({n:names[i],x:200+i*(400/Math.max(1,nd-1)),y:i%2?338:400,d:i%2?1:-1,v:vd*(.85+i*.12),hop:0}));
+ const man=(n,c1,c2)=>`<g><ellipse cx="0" cy="48" rx="40" ry="8" fill="#17110f" opacity=".25"/><g><path d="M-24 12H24L30 48H-30Z" fill="${c1}"/><path d="M0 12H24L30 48H0Z" fill="${c2}"/><g transform="translate(-42 -66) scale(.7)">${raw(n)}</g></g></g>`;
+ S.innerHTML=`<div class="hud"><span id="fs"></span><span id="ft"></span></div><div class="pitch"><div class="clock"><i></i></div><svg viewBox="${innerWidth<700?'100 10 600 510':'0 0 800 520'}" tabindex="0" role="application" aria-label="Tik op het veld om vanaf die plek te schieten, of loop met de pijltjes en druk op Enter."><path d="M0 0H800V230H0Z" fill="#12a0bd"/><path d="M0 0H800V60H0Z" fill="#0b7f97"/>
+ <g class="fanz">${mix(Object.keys(EX).filter(n=>!['Bal','Voetbal','Walrus'].includes(n))).slice(0,10).map((n,i)=>`<g style="animation-delay:-${i*.27}s"><g transform="translate(${8+i*79} 126) scale(.62)">${raw(n)}</g></g>`).join('')}</g><path d="M0 196H800V236H0Z" fill="#075a70"/><path d="M0 196H800V204H0Z" fill="#fff" opacity=".5"/>
+ <path d="M0 232H800V520H0Z" fill="#e8a94f"/><path d="M0 280H800M0 336H800M0 402H800M0 472H800" stroke="#cf8d35" stroke-width="3"/><path d="M290 232H510L580 430H220Z" fill="#ff4d1f"/><path d="M290 232H510L580 430H220ZM90 232C70 430 250 486 400 486S730 430 710 232M0 232H800" fill="none" stroke="#fff" stroke-width="5"/>
+ <path d="M390 60H410V262H390Z" fill="#17110f"/><path d="M285 34H515V170H285Z" fill="#fff" stroke="#17110f" stroke-width="8"/><path d="M400 34H515V170H400Z" fill="#dceef2"/><path d="M285 34H515V170H285ZM358 88H442V150H358Z" fill="none" stroke="#17110f" stroke-width="7"/><ellipse cx="400" cy="166" rx="44" ry="9" fill="none" stroke="#17110f" stroke-width="7"/>
+ <g id="hk"><path d="M-46 52-104-14-84-32-26 26ZM46 52 104-14 84-32 26 26Z" fill="#6a3222"/><path d="M-106-10-126-44-112-66-92-60-78-30ZM106-10 126-44 112-66 92-60 78-30Z" fill="#8a4630"/>
+<path d="M-54 28 54 28 68 160H-68Z" fill="#12a0bd"/><path d="M0 28H54L68 160H0Z" fill="#0b7f97"/><path d="M-54 28-38 28-44 160H-68ZM54 28 38 28 44 160H68Z" fill="#17110f"/><use href="#wh" y="-6"/></g><g id="hd2">${D2.map(d=>man(d.n,'#12a0bd','#0b7f97')).join('')}</g><g id="hme">${man('Leeuw','#fff','#dfe6e8')}</g>
+ <g id="hb"><g transform="translate(-26 -26) scale(.43)">${raw('Bal')}</g></g><g fill="none"><path class="netz" d="M358 170 374 216M378 174 386 218M400 176V219M422 174 414 218M442 170 426 216M361 180 386 200 412 218M439 180 414 200 388 218M372 212 395 190 420 176M428 212 405 190 380 176" stroke="#fff" stroke-width="3.500"/><path d="M356 166Q360 176 400 177 440 176 444 166" stroke="#17110f" stroke-width="8"/></g></svg></div>`;
+ const pit=S.querySelector('.pitch'),G2=pit.querySelector('svg'),bar=pit.querySelector('.clock i'),B2=$('hb'),K2=$('hk'),M2=$('hme'),els=[...$('hd2').children],fan=pit.querySelector('.fanz'),nz=pit.querySelector('.netz');
+ const at=(e,x,y,k=1,rot=0)=>e.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${k})`);
+ const hud=()=>{$('fs').innerHTML=`<span class="pips" role="img" aria-label="${ok} van ${GO} raak">${Array.from({length:GO},(_,i)=>`<i class="${i<ok?'on':''}"></i>`).join('')}</span>`};hud();
+ const say=t=>{const e=document.createElement('div');e.className='yum';e.textContent=t;pit.append(e);e.animate([{opacity:0,transform:'translate(-50%,24px) scale(.6)'},{opacity:1,transform:'translate(-50%,0) scale(1.1)',offset:.3},{opacity:0,transform:'translate(-50%,-34px)'}],{duration:800}).onfinish=()=>e.remove()};
+ const go=x=>{if(shot||rest>0||run!=id)return;px=Math.max(120,Math.min(680,x));shot={t:0,x0:px,b:null}};
+ const end=(hit,t)=>{shot=null;rest=hit?480:400;say(t);if(hit){ok++;hud();fan.setAttribute('class','fanz yes');setTimeout(()=>fan.setAttribute('class','fanz'),900);nz.setAttribute('class','netz');nz.getBoundingClientRect();nz.setAttribute('class','netz sw');burst(pit,pit.clientWidth/2,pit.clientHeight*.36,['#ff4d1f','#ffc53d','#fff','#b9ecf5']);
+   if(ok>=GO){const up=lv==hlvl&&hlvl<5;if(up){hlvl++;hplay=hlvl;put_('walrus-basket',hlvl)}rest=9e9;setTimeout(()=>run==id&&over(true,`${GO} keer raak op niveau ${lv}!${up?` Niveau ${hlvl} is nu open.`:''}`),800)}}};
+ const tick=t=>{if(run!=id)return;const dt=Math.min(45,t-last||16);last=t;if(!S.getClientRects().length)return void requestAnimationFrame(tick);const s1=dt/1000;
+  if(rest<9e8){left-=s1;$('ft').textContent=`N${lv} · ${Math.max(0,Math.ceil(left))} sec`;bar.style.width=Math.max(0,left/secs*100)+'%';if(left<=0&&!shot)return over(false,`Je gooide er ${ok} van de ${GO} raak.`)}
+  D2.forEach((d,i)=>{d.x+=d.d*d.v*s1;if(d.x>680){d.x=680;d.d=-1}if(d.x<120){d.x=120;d.d=1}d.hop=Math.max(0,d.hop-s1*3);at(els[i],d.x,d.y-Math.abs(Math.sin(t/130+i))*5-Math.sin(d.hop*3.14)*44,d.y>360?1.05:.9)});
+  kx+=kd*vk*s1;if(kx>540){kx=540;kd=-1}if(kx<260){kx=260;kd=1}let up=0,hop=0;
+  if(shot){shot.t+=dt;if(shot.b){const p=Math.min(1,(shot.t-shot.b.t)/380);at(B2,shot.b.x+shot.b.d*180*p,shot.b.y-60*p+(shot.b.f-shot.b.y+60)*p*p,.85,p*400);if(p==1)end(0,shot.b.s)}
+   else{const p=Math.min(1,shot.t/680),x=shot.x0+(400-shot.x0)*p,y=446+(142-446)*p-Math.sin(p*3.1416)*120;hop=p<.4?Math.sin(p/.4*3.14)*26:0;up=p>.55&&Math.abs(kx-400)<70?Math.sin(Math.min(1,(p-.55)/.45)*1.57)*46:0;
+    if(p<1){at(B2,x,y,1-.3*p,p*-400);const h=D2.find(d=>(d.y>360?p>.04&&p<.15:p>.17&&p<.29)&&Math.abs(x-d.x)<(d.y>360?48:42));if(h){h.hop=1;shot.b={t:shot.t,x,y,d:x<h.x?-1:1,f:450,s:'Geblokt!'}}else if(p>.9&&Math.abs(kx-400)<46)shot.b={t:shot.t,x,y,d:kx>400?-1:1,f:430,s:'Walrusblok!'}}
+    else{const q=Math.min(1,(shot.t-680)/230);at(B2,400,142+100*q,.7,q*60);if(q==1)end(1,['Swish!','Raak!','Dunk erin!','Niets dan net!'][ok%4])}}}
+  else if(rest>0&&rest<9e8)rest-=dt;
+  if(!shot)at(B2,px+30,440-Math.abs(Math.sin(t/170))*34,.95,t/9);
+  at(K2,kx,318-up,.78);at(M2,px,446-hop,1.05);requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ G2.addEventListener('mousedown',e=>e.preventDefault());G2.addEventListener('pointerdown',e=>go(new DOMPoint(e.clientX,e.clientY).matrixTransform(G2.getScreenCTM().inverse()).x));
+ G2.addEventListener('keydown',e=>{const m={ArrowLeft:-34,ArrowRight:34}[e.key];if(m){e.preventDefault();if(!shot)px=Math.max(120,Math.min(680,px+m))}else if((e.key=='Enter'||e.key==' ')&&!e.repeat){e.preventDefault();go(px)}})}
 for(const i of['who','gm'])$(i).addEventListener('change',()=>{tab();home()});tab();home();
 }
 </script>
