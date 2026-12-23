@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-9"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-11"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -35,18 +35,39 @@ h2{font-size:clamp(42px,7vw,68px)}p{margin:0}svg{display:block}button,input{font
 <style>
 .hero{background:var(--red);overflow:hidden;position:relative;text-align:center}
 h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowrap;letter-spacing:-.01em}
-.hero svg{width:100%;height:auto;max-height:64vh;margin-top:-.4vw;position:relative}
+.hero>svg{width:100%;height:auto;max-height:72vh;margin-top:-.4vw;position:relative}
 @media(max-width:640px){h1{font-size:33vw;white-space:normal}.hero svg{margin-top:-1vw}}
-#big{cursor:pointer}#big .hd{transform-box:fill-box;transform-origin:50% 80%}#big.nod .hd{animation:nod .7s}@keyframes nod{25%{transform:rotate(-7deg) translateY(-10px)}65%{transform:rotate(6deg)}}
+#big{cursor:pointer;touch-action:manipulation}#big:focus-visible{outline-offset:-6px}
+#big .hd{transform-box:fill-box;transform-origin:50% 100%}#big .hd.eat{animation:eat .5s}@keyframes eat{25%{transform:scale(1.05,.92)}55%{transform:scale(.96,1.06)}80%{transform:scale(1.03,.97)}}
+.hero g[class]{will-change:transform}.wv{animation:wv 5s linear infinite}.wv.b{animation-duration:8s;animation-direction:reverse}@keyframes wv{to{transform:translateX(-90px)}}
+.ice{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(7px)}}.bb{animation:fl 4s ease-in-out infinite}.b2{animation-delay:-2s}
+.orca{animation:orca 9s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes orca{0%,48%{transform:translate(70px,110px) rotate(50deg)}56%{transform:translate(42px,-40px) rotate(28deg)}62%{transform:translate(0,-98px) rotate(0)}68%{transform:translate(-42px,-40px) rotate(-28deg)}76%,100%{transform:translate(-70px,110px) rotate(-50deg)}}
+.tail{animation:tail 11s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes tail{0%,30%{transform:translateY(120px)}42%{transform:none}50%{transform:rotate(-8deg)}58%{transform:rotate(8deg)}72%,100%{transform:translateY(120px)}}
+.seal{animation:seal 7s ease-in-out infinite}@keyframes seal{0%,15%{transform:translateY(60px)}35%,75%{transform:none}55%{transform:translateY(8px)}95%,100%{transform:translateY(60px)}}
+.sw1{animation:swl 17s linear infinite}.sw2{animation:swr 25s linear -9s infinite}.sw3{animation:swl 21s linear -12s infinite}@keyframes swl{from{transform:translateX(1500px)}to{transform:translateX(-900px)}}@keyframes swr{from{transform:translateX(-900px)}to{transform:translateX(1500px)}}
+.gull{animation:swr 30s linear -13s infinite}.gull path{animation:flap .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes flap{to{transform:scaleY(.35)}}
 </style>
 <section class="hero"><h1>Missie Walrus</h1>
-<svg id="big" viewBox="110 20 780 430" role="img" aria-label="Een grote walrus op een ijsschots">
-<path d="M-900 340H1900V460H-900Z" fill="#0b7f97"/><path d="M-900 340H1900V352H-900Z" fill="#12a0bd"/>
-<path d="M150 366 232 318H800L872 366 800 425 640 412 520 446 380 418 250 430Z" fill="#7cc6d2"/><path d="M150 366 232 318H800L872 366 700 384 500 392 300 386Z" fill="#eef8fa"/><path d="M500 392 700 384 872 366 800 425 640 412 520 446Z" fill="#5fb0be"/>
+<svg id="big" viewBox="110 20 780 500" role="button" tabindex="0" aria-label="Gooi de walrus een vis">
+<g class="gull"><g fill="none" stroke="#17110f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 110q14-16 26 0q12-16 26 0"/><path d="M70 82q11-13 20 0q9-13 20 0" style="animation-delay:-.3s"/><path d="M-60 140q10-11 18 0q8-11 18 0" style="animation-delay:-.5s"/></g></g>
+<path d="M-420 306-340 190-270 236-190 130-90 306ZM940 306 1010 176 1070 220 1130 150 1240 306ZM60 306 110 246 150 270 200 306Z" fill="#eef8fa"/><path d="M-190 130-90 306H-230ZM1130 150 1240 306H1100ZM-340 190-270 236-290 306H-330ZM110 246 150 270 140 306H100Z" fill="#a9d5df"/>
+<g transform="translate(800 290)"><g class="orca"><path d="M-78 6Q-50-34 6-28L18-62 34-24Q66-14 84 8L110-10 104 14 114 34 84 22Q40 40-20 32-66 28-78 6Z" fill="#17110f"/><path d="M-74 12Q-40 14-8 24 30 22 60 20 20 42-20 32-62 28-74 12Z" fill="#fff"/><path d="M-50-8Q-40-18-26-10-36 0-50-8Z" fill="#fff"/></g></g>
+<g transform="translate(-60 300)"><g class="tail"><path d="M-14 60Q-8 10-12-18-50-22-74-62-30-60 0-34 30-60 74-62 50-22 12-18 8 10 14 60Z" fill="#075a70"/><path d="M0-34Q30-60 74-62 50-22 12-18 8 10 14 60H0Z" fill="#064a5d"/></g></g>
+<g class="wv b"><path d="M-990 304q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0V620H-990Z" fill="#12a0bd"/></g>
+<g transform="translate(150 292)"><g class="bb"><path d="M-46 36-28 24H62L82 36 52 52-20 50Z" fill="#eef8fa"/><path d="M-46 36 82 36 52 52-20 50Z" fill="#7cc6d2"/><g id="pg1" transform="translate(-30 -34) scale(.56)"></g><g id="pg2" transform="translate(16 -20) scale(.44)"></g></g></g>
+<g transform="translate(1030 330)"><g class="seal b2"><path d="M-34 60Q-40 0 0-14 40 0 34 60Z" fill="#70858f"/><path d="M0-14Q40 0 34 60H0Z" fill="#5a6d76"/><circle cx="-13" cy="8" r="5" fill="#17110f"/><circle cx="13" cy="8" r="5" fill="#17110f"/><path d="M-8 18H8L0 27Z" fill="#17110f"/><path d="M-12 26-40 20M-12 30-38 36M12 26 40 20M12 30 38 36" stroke="#fff" stroke-width="2"/></g></g>
+<g transform="translate(850 338) scale(.8)"><g class="seal"><path d="M-34 60Q-40 0 0-14 40 0 34 60Z" fill="#a3b6bf"/><path d="M0-14Q40 0 34 60H0Z" fill="#70858f"/><circle cx="-13" cy="8" r="5" fill="#17110f"/><circle cx="13" cy="8" r="5" fill="#17110f"/><path d="M-8 18H8L0 27Z" fill="#17110f"/><path d="M-12 26-40 20M-12 30-38 36M12 26 40 20M12 30 38 36" stroke="#fff" stroke-width="2"/></g></g>
+<g class="wv"><path d="M-990 366q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0V620H-990Z" fill="#0b8ea8"/></g>
+<g class="ice"><path d="M150 366 232 318H800L872 366 800 425 640 412 520 446 380 418 250 430Z" fill="#7cc6d2"/><path d="M150 366 232 318H800L872 366 700 384 500 392 300 386Z" fill="#eef8fa"/><path d="M500 392 700 384 872 366 800 425 640 412 520 446Z" fill="#5fb0be"/>
 <path d="M730 318 800 236 862 226 836 278 868 316 790 346Z" fill="#6a3222"/><path d="M730 318 800 236 862 226 790 300Z" fill="#8a4630"/>
 <path d="M250 366 238 210 300 96 420 60 520 92 620 170 716 250 772 330 752 366Z" fill="#8a4630"/><path d="M420 60 520 92 620 170 716 250 560 230Z" fill="#a85a3f"/><path d="M560 230 716 250 772 330 752 366H520Z" fill="#6a3222"/><path d="M420 60 560 230 520 366H440Z" fill="#7b3d29"/>
 <path d="M470 270 560 296 630 372 600 388H480L440 330Z" fill="#5a281a"/><path d="M470 270 560 296 540 340 480 388 440 330Z" fill="#8a4630"/><path d="M268 270 190 330 176 382 262 388 330 350Z" fill="#5a281a"/><path d="M268 270 190 330 230 350 330 350Z" fill="#8a4630"/>
-<g class="hd"><use href="#wh" transform="translate(362 176) scale(2.050)"/></g></svg></section>
+<g class="hd"><use href="#wh" transform="translate(362 176) scale(2.050)"/></g><g id="pail" transform="translate(664 292) scale(.72)"></g></g>
+<g class="wv b"><path d="M-990 420q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0q22 -12 45 0t45 0V620H-990Z" fill="#0b7f97" opacity=".86"/></g>
+<g transform="translate(0 462)"><g class="sw1"><g fill="#ffc53d"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/><g transform="translate(62 18) scale(.8)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(70 -16) scale(.7)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(118 4) scale(.85)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g></g></g></g>
+<g transform="translate(0 486)"><g class="sw2"><path d="M0 0Q30-34 74-14L96-20 104-6 90 4 74 8Q34 18 0 0Z" fill="#2f7d3b"/><path d="M14-8Q38-24 66-10L58 2Q34 8 14-8Z" fill="#4fa34a"/><path d="M58 6 44 28 32 26 40 8ZM12 4 0 18-8 12 0 0Z" fill="#4fa34a"/><circle cx="96" cy="-10" r="2.500" fill="#17110f"/></g></g>
+<g transform="translate(0 500)"><g class="sw3"><g fill="#ff7a4f"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/><g transform="translate(56 -14) scale(.75)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(64 12) scale(.7)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g></g></g></g>
+<g id="toss"></g></svg></section>
 
 <style>
 .score{background:linear-gradient(#0b7f97,#075a70);color:#fff;padding:6px max(4vw,16px) clamp(24px,3vw,40px);overflow:hidden}
@@ -88,6 +109,17 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 #stage,#court{scroll-margin-top:90px}#stage>*{max-width:100%}#stage h3{font-size:clamp(38px,6vw,68px)}#stage p{max-width:34em;font-size:19px}#stage .hud{display:flex;gap:36px;font:italic 800 30px/1 var(--cond)}#stage .go{font-size:22px;min-height:60px;padding:10px 40px}
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(820px,100%)}.opt button{background:var(--ice);color:var(--ink);border:0;min-height:76px;padding:8px 12px;font-weight:700;font-size:20px}.opt .ok{background:#7be08a}.opt .no{background:#ff9a80}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(80vh,780px,100%)}.mem button{aspect-ratio:1;border:0;background:var(--red);padding:8%;font:italic 800 42px var(--cond);color:var(--ink)}.mem .up{background:var(--ice)}.mem .hit{background:#7be08a}.mem svg{width:100%}
+.zoo{position:relative;width:100%;height:min(50vh,430px);overflow:hidden;background:linear-gradient(#b9ecf5 0 62%,#f7bd58 62%);touch-action:manipulation}.zoo>*{position:absolute}
+.bg{inset:0;width:100%;height:100%}.an{bottom:17%;transform:translateX(-50%);transition:left .28s cubic-bezier(.3,1.3,.5,1),width .28s,bottom .28s}.an svg{width:100%;height:auto;display:block}
+.a0{left:42%;width:min(36vh,300px,52%);z-index:2}.a1{left:72%;width:min(20vh,160px,27%);bottom:21%;z-index:1}.a2{left:90%;width:min(15vh,118px,19%);bottom:23%}.a3{left:112%;width:min(13vh,100px,16%);bottom:23%}.a0 svg{animation:wob 1.1s ease-in-out infinite}@keyframes wob{50%{transform:translateY(-3%) rotate(2deg)}}
+.an.fed{transition:bottom .32s .1s ease-in;bottom:-75%;z-index:2}.an.fed svg{animation:chomp .3s}@keyframes chomp{35%{transform:scale(1.18,.84)}70%{transform:scale(.94,1.08)}}.an.bah svg{animation:bah .35s}@keyframes bah{20%,60%{transform:translateX(-7%) rotate(-7deg)}40%,80%{transform:translateX(7%) rotate(7deg)}}
+.fence{left:0;right:0;bottom:0;height:27%;z-index:3;background:linear-gradient(#0000 0 22%,#8a4b22 22% 42%,#0000 42% 62%,#8a4b22 62% 82%,#0000 82%),repeating-linear-gradient(90deg,#a9622f 0 34px,#7a3f1b 34px 40px,#0000 40px 62px)}
+#fn{z-index:4;left:42%;bottom:4%;transform:translateX(-50%) rotate(-2deg);background:#fff8ea;color:var(--ink);padding:6px 20px 8px;font-size:clamp(24px,4vw,40px)!important;white-space:nowrap;box-shadow:0 4px 0 #17110f}
+.clock{left:0;right:0;top:0;height:16px;background:#17110f55;z-index:4}.clock i{display:block;height:100%;background:var(--red);transition:width .1s linear}
+.yum{z-index:6;font:italic 800 clamp(34px,6vw,60px)/1 var(--cond);color:var(--red);-webkit-text-stroke:8px #fff;paint-order:stroke fill;left:42%;top:18%;transform:translateX(-50%);pointer-events:none;white-space:nowrap}
+.fly{position:fixed!important;z-index:9;pointer-events:none;width:84px}.crumb{z-index:5;width:14px;height:14px;pointer-events:none}
+.food{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}.food button{background:#fff;color:var(--ink);border:0;padding:10px 4px;font-weight:700;font-size:clamp(14px,2vw,19px);line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;touch-action:manipulation}.food svg{width:min(100%,13vh,110px);height:auto;pointer-events:none}.food button:active{transform:translateY(5px)}.food .ok{background:#7be08a}.food .no{background:#ff9a80}
+#ft{white-space:nowrap}.pips{display:flex;gap:4px}.pips i{width:clamp(9px,2.4vw,20px);height:20px;background:#4a3a34;transform:skewX(-12deg)}.pips .on{background:#ffc53d}
 .face svg{width:min(38vh,300px)}.w{background:#fff;color:var(--ink);padding:12px 16px;overflow-wrap:anywhere}.two2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#stage .alt{background:var(--ice)}
 #tab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px;font-weight:700}#tab p{flex:1 1 260px}#tab button{background:var(--ink);color:#fff}
 #goal{width:100%;height:auto;max-height:76vh;background:var(--red);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#court{border:6px solid var(--ink)}
@@ -212,7 +244,18 @@ const choose=id=>{const g=$(id);if(!g.checked){g.checked=true;g.dispatchEvent(ne
 $('supplay').addEventListener('click',()=>choose('w2'));
 const V=[...document.querySelectorAll('[data-v]')],show=()=>{const h=location.hash.slice(1),v=V.some(s=>s.dataset.v==h)?h:'start';V.forEach(s=>s.hidden=s.dataset.v!=v);document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',show);show();
-$('big').addEventListener('click',()=>{const b=$('big');b.classList.remove('nod');b.getBoundingClientRect();b.classList.add('nod')});
+$('pg1').innerHTML=$('pg2').innerHTML=Z.find(a=>a[1]=='Pinguïn')[4];$('pail').innerHTML=BUCKET;
+let fed=0;const throwFish=x0=>{const T=$('toss'),hd=$('big').querySelector('.hd'),ns='http://www.w3.org/2000/svg',quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=(h)=>{const g=document.createElementNS(ns,'g');g.innerHTML=h;T.append(g);return g};
+ const eat=()=>{hd.classList.remove('eat');hd.getBoundingClientRect();hd.classList.add('eat');fed++;if(quiet)return;
+  for(let k=0;k<8;k++){const c=mk('<path d="M-6-5 7-4 4 7-5 5Z" fill="#b9ecf5"/>'),a=k/8*6.28;c.animate([{transform:'translate(362px,268px)'},{transform:`translate(${362+Math.cos(a)*120}px,${250+Math.sin(a)*70}px) rotate(200deg)`,offset:.55},{transform:`translate(${362+Math.cos(a)*160}px,${380+Math.sin(a)*50}px) rotate(400deg)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>c.remove()}
+  const w=fed%6==0?'Buuurp!':['Mjam!','Hap!','Nog één!'][fed%3],t=mk(`<text text-anchor="middle" style="font:italic 800 58px 'Barlow Condensed','Arial Narrow',sans-serif;paint-order:stroke" fill="#ff4d1f" stroke="#fff" stroke-width="10" stroke-linejoin="round">${w}</text>`);t.animate([{transform:'translate(560px,130px) scale(.5)',opacity:0},{transform:'translate(570px,110px) scale(1.1)',opacity:1,offset:.3},{transform:'translate(575px,70px)',opacity:0}],{duration:1000}).onfinish=()=>t.remove()};
+ if(quiet)return eat();
+ const f=mk('<g transform="scale(1.7) translate(-23 0)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z" fill="#ffc53d"/><path d="M0 0H43L46 13 34 3Q14 14 0 0Z" fill="#e89a1c"/><circle cx="9" cy="-2" r="2.500" fill="#17110f"/></g>'),x1=362,y1=262,y0=490,K=[];
+ for(let k=0;k<=12;k++){const p=k/12;K.push({transform:`translate(${x0+(x1-x0)*p}px,${y0+(y1-y0)*p-Math.sin(p*3.1416)*190}px) rotate(${(x0<x1?1:-1)*p*400}deg) scale(${1-.45*p*p})`})}
+ f.animate(K,{duration:620,easing:'linear'}).onfinish=()=>{f.remove();eat()}};
+$('big').addEventListener('click',e=>{let x=690;if(e.clientX){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('big').getScreenCTM().inverse());x=Math.max(-300,Math.min(1200,Math.abs(p.x-362)<90?690:p.x))}throwFish(x)});
+for(const i of['big','goal'])$(i).addEventListener('mousedown',e=>e.preventDefault());
+$('big').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();throwFish(690)}});
 
 // Het team: kaarten en onthulling
 const paint5=()=>{$('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g;return `<button class="c ${o?'':'lock'}" data-i="${i}"><span class="n">€ ${g}</span>${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${o||g==GOAL?t:'???'}</h3></button>`}).join('')};paint5();
@@ -282,7 +325,7 @@ $('dam').addEventListener('change',sup);sup();
 
 // Dierenspelen. Er wordt niets automatisch betaald: een supporter vraagt achteraf een betaalverzoek.
 const S=$('stage'),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-const HOW=['Geef elk dier het juiste eten. Haal er 12 in 25 seconden. Een foutje kost 2 seconden.','Vijf dierenvragen. Vier juist is gewonnen.','Vind de 6 paren in hoogstens 13 beurten.'];
+const HOW=['Gooi elk dier het juiste eten toe. Voer er 15 in 25 seconden. Vijf op rij geeft extra tijd, een foutje kost tijd. De walrus telt dubbel!','Vijf dierenvragen. Vier juist is gewonnen.','Vind de 6 paren in hoogstens 13 beurten.'];
 let turns=+get('walrus-beurten',0)||0,run=0,timer;
 const who=()=>document.querySelector('[name=who]:checked').value,game=()=>+document.querySelector('[name=gm]:checked').value;
 const tab=()=>{const t=who()=='sup',b=game()==3;$('who').hidden=b;$('tab').hidden=b||!(t&&turns);$('tmsg').textContent=LIVE?`Jij speelde ${turns} ${turns==1?'beurt':'beurten'}: € ${turns} voor de pot.`:`Hoi! Ik speelde ${turns} ${turns==1?'beurt':'beurten'} voor Missie Walrus en geef € ${turns} aan de pot. Sturen jullie mij een betaalverzoek?`;$('tcopy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje';
@@ -290,13 +333,91 @@ const tab=()=>{const t=who()=='sup',b=game()==3;$('who').hidden=b;$('tab').hidde
 const save=()=>{put_('walrus-beurten',turns);tab()};
 const home=()=>{run++;clearInterval(timer);const g=game();S.hidden=g==3;$('court').hidden=g!=3;if(g==3)return;S.innerHTML=`<div class="face">${pic(ICON[g])}</div><h3>${NAMES[g]}</h3><p>${HOW[g]}</p><button class="go" id="go">${who()=='sup'?'Speel voor € 1':'Start'}</button>`;$('go').onclick=()=>{if(who()=='sup'){turns++;save()}[feed,quiz,memo][g](++run);S.scrollIntoView({behavior:calm?'auto':'smooth'})}};
 const over=(win,txt)=>{run++;clearInterval(timer);const sup=who()=='sup',g=NAMES[game()];S.innerHTML=`<div class="face">${pic(ICON[game()])}</div><h3>${win?'Gewonnen!':'Net niet'}</h3><p>${txt}</p>${sup?'<p>Bedankt, er gaat € 1 naar de pot.</p>':win?`<p class="w" id="wmsg">${LIVE?'Dat is € 1 voor de pot, betaald door de meters.':`Missie Walrus: gewonnen met ${g}! Leggen jullie € 1 in de pot?`}</p>`:''}<div class="two2">${win&&!sup?'<button class="go" id="wcopy">'+(LIVE?'Zet € 1 in de pot':'Kopieer berichtje')+'</button>':''}<button class="go alt" id="again">Nog eens</button></div>`;if($('wcopy')){if(LIVE)$('wcopy').onclick=async()=>{const j=await pay('wcopy',{wie:'Bas',hoe:g,eur:1});if(!$('wmsg'))return;if(j.ok){$('wmsg').textContent='Gelukt! Er staat € 1 extra in de pot.';$('wcopy').remove()}else fail('wmsg',j)};else copier('wcopy','wmsg')}$('again').onclick=home};
-const F={Vis:['Pinguïn'],Vlees:['Wolf','IJsbeer','Tijger','Leeuw','Uil'],Bamboe:['Rode panda'],'Gras en blad':['Giraf','Zebra','Olifant','Gorilla']};
-function feed(){let left=25,ok=0,cur,food;S.innerHTML=`<div class="hud"><span id="fs"></span><span id="ft"></span></div><div class="face" id="fa"></div><h3 id="fn"></h3><div class="opt">${Object.keys(F).map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div>`;
- const hud=()=>{$('fs').textContent=`${ok} van 12`;$('ft').textContent=`${Math.max(0,Math.ceil(left))} sec`},next=()=>{let c;do{food=mix(Object.keys(F))[0];c=mix(F[food])[0]}while(c==cur);cur=c;$('fa').innerHTML=pic(c);$('fn').textContent=c;hud()};next();
- let t0=performance.now();timer=setInterval(()=>{const t=performance.now();left-=(t-t0)/1000;t0=t;if(left<=0)over(false,`Je voerde ${ok} dieren.`);else hud()},100);
- S.querySelector('.opt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.f==food;b.className=y?'ok':'no';setTimeout(()=>b.className='',160);if(y){if(++ok==12)return over(true,'Alle dieren hebben gegeten.');next()}else{left-=2;hud()}}}
-const Q=[['Hoeveel harten heeft een octopus?','3','1','2','8'],['Hoeveel nekwervels heeft een giraf?','7','14','21','35'],['Wat is het grootste dier dat ooit leefde?','Blauwe vinvis','Afrikaanse olifant','T. rex','Walvishaai'],['Welke vogel kan achteruit vliegen?','Kolibrie','Arend','Zwaluw','Uil'],['Waarvoor gebruikt een walrus zijn snorharen?','Eten zoeken op de zeebodem','Zich warm houden','Sturen bij het zwemmen','Geluid maken'],['Hoe heet een groep wolven?','Roedel','Kudde','Zwerm','School'],['Wie broedt het ei uit bij keizerspinguïns?','Het mannetje','Het vrouwtje','De grootouders','Niemand, het ligt in het zand'],['Wie is de naaste familie van de giraf?','Okapi','Zebra','Kameel','Antilope'],['Wat is het snelste landdier?','Jachtluipaard','Leeuw','Struisvogel','Windhond'],['Waar leven ijsberen in het wild?','Rond de Noordpool','Rond de Zuidpool','Aan beide polen','In de Alpen'],['Welke grote kat zwemt graag?','Tijger','Leeuw','Jachtluipaard','Lynx'],['Welk dier heeft vingerafdrukken die op die van mensen lijken?','Koala','Kangoeroe','Wasbeer','Otter'],['Wat eet een rode panda vooral?','Bamboe','Vis','Eucalyptus','Vlees']];
-function quiz(id){const L=mix(Q).slice(0,5);let i=0,ok=0;const ask=()=>{const[q,a,...x]=L[i];S.innerHTML=`<div class="hud"><span>Vraag ${i+1} van 5</span><span>${ok} juist</span></div><h3>${q}</h3><div class="opt">${mix([a,...x]).map(o=>`<button>${o}</button>`).join('')}</div>`;
+const F={Vis:['Pinguïn','Walrus'],Vlees:['Wolf','IJsbeer','Tijger','Leeuw','Uil'],Bamboe:['Rode panda'],'Gras en blad':['Giraf','Zebra','Olifant','Gorilla']};
+const EAT={Vis:['#3aa3bd','<path d="M6 62 34 34 74 34 92 54 116 30 110 62 116 94 92 72 74 90 34 90Z" fill="#3aa3bd"/><path d="M6 62H92L74 90H34Z" fill="#1f7e97"/><path d="M50 34 62 14 78 34Z" fill="#1f7e97"/><path d="M34 34 42 62 34 90" fill="none" stroke="#17110f" stroke-width="4"/><circle cx="25" cy="54" r="5" fill="#17110f"/>'],
+Vlees:['#d9402f','<path d="M70 70 100 100M96 88 112 92 114 104 104 114 92 112 88 96Z" stroke="#e2cfa6" stroke-width="14" fill="#e2cfa6" stroke-linejoin="round"/><path d="M10 34 34 8 72 10 94 38 88 72 62 90 26 80 8 58Z" fill="#d9402f"/><path d="M72 10 94 38 88 72 62 90 50 50Z" fill="#a82a1e"/><path d="M26 38 44 26 62 32 56 50 34 54Z" fill="#ffb3a1"/>'],
+Bamboe:['#5fae3a','<path d="M34 116 44 6H62L52 116Z" fill="#7cc24a"/><path d="M53 6H62L52 116H43Z" fill="#4f9430"/><path d="M36 84H56M39 50H60" stroke="#2f6a1c" stroke-width="6"/><path d="M58 46 84 18 114 16 92 44ZM54 82 82 62 112 72 84 90ZM40 34 18 14 4 26 22 42Z" fill="#5fae3a"/>'],
+'Gras en blad':['#4fa34a','<path d="M60 112C20 96 8 56 22 14 60 22 76 60 60 112Z" fill="#4fa34a"/><path d="M60 112C100 100 118 66 104 24 70 34 50 66 60 112Z" fill="#2f7d3b"/><path d="M60 112Q44 60 28 26M60 112Q78 66 98 36" fill="none" stroke="#d6f0b2" stroke-width="4"/>']};
+function feed(id){let left=25,full=25,ok=0,row=0,best=0,since=0,lastA;const GO=15,foods=Object.keys(F);
+ S.innerHTML=`<div class="hud"><span id="fs"></span><span id="ft"></span></div><div class="zoo"><div class="clock"><i></i></div><svg class="bg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="110" cy="80" r="42" fill="#fff3c4"/><path d="M0 250 130 150 260 230 420 120 590 240 700 170 800 230V270H0Z" fill="#7cc6d2"/><path d="M420 120 590 240 470 250ZM130 150 260 230 160 250Z" fill="#5fb0be"/><path d="M640 260V170H656V260ZM600 180 648 110 700 180ZM612 146 648 84 688 146Z" fill="#2f7d3b"/><path d="M0 250H800V400H0Z" fill="#f7bd58"/><path d="M0 250H800V262H0Z" fill="#e0a13c"/></svg><div class="fence"></div><h3 id="fn"></h3></div><div class="food">${foods.map((f,i)=>`<button data-f="${f}" aria-keyshortcuts="${i+1}">${svg(EAT[f][1])}${f}</button>`).join('')}</div>`;
+ const zoo=S.querySelector('.zoo'),bar=S.querySelector('.clock i'),line=[];
+ const pick=()=>{since++;if(since>5&&Math.random()<.35){since=0;return lastA='Walrus'}let c;do{c=mix(F[mix(foods)[0]].filter(a=>a!='Walrus'))[0]}while(c==lastA);return lastA=c};
+ const add=k=>{const n=pick(),e=document.createElement('div');e.className='an a'+k;e.innerHTML=pic(n);zoo.insertBefore(e,zoo.querySelector('.fence'));line.push({n,e})};
+ [0,1,2,3].forEach(add);
+ const hud=()=>{$('fs').innerHTML=`<span class="pips" role="img" aria-label="${ok} van ${GO}">${Array.from({length:GO},(_,i)=>`<i class="${i<ok?'on':''}"></i>`).join('')}</span>`;$('fn').textContent=line[0].n};
+ const time=()=>{$('ft').textContent=Math.max(0,Math.ceil(left))+' sec';bar.style.width=Math.max(0,Math.min(100,left/full*100))+'%'};hud();time();
+ const say=t=>{const e=document.createElement('div');e.className='yum';e.textContent=t;zoo.append(e);e.animate([{opacity:0,transform:'translate(-50%,30px) scale(.6)'},{opacity:1,transform:'translate(-50%,0) scale(1.1)',offset:.3},{opacity:0,transform:'translate(-50%,-40px)'}],{duration:750}).onfinish=()=>e.remove()};
+ const toss=(b,f,e,good)=>{if(calm)return;const p=b.querySelector('svg').getBoundingClientRect(),q=e.getBoundingClientRect(),x=document.createElement('div');x.className='fly';x.innerHTML=svg(EAT[f][1]);x.style.left=p.left+p.width/2-42+'px';x.style.top=p.top+'px';S.append(x);const dx=q.left+q.width/2-p.left-p.width/2,dy=q.top+q.height*.55-p.top-40;
+  x.animate([{transform:'none'},{transform:`translate(${dx*.55}px,${dy-70}px) rotate(200deg)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(330deg) scale(.55)`}].concat(good?[]:[{transform:`translate(${dx+(dx<0?-120:120)}px,${dy+260}px) rotate(700deg) scale(.6)`}]),{duration:good?230:480,easing:'ease-out'}).onfinish=()=>{x.remove();if(!good||run!=id)return;const z=zoo.getBoundingClientRect(),cx=q.left+q.width/2-z.left,cy=q.top+q.height*.6-z.top;for(let k=0;k<9;k++){const c=document.createElement('i');c.className='crumb';c.style.cssText=`left:${cx}px;top:${cy}px;background:${EAT[f][0]}`;zoo.append(c);const a=k/9*6.28;c.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*110}px,${Math.sin(a)*70-30}px) rotate(200deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*150}px,${Math.sin(a)*70+90}px) rotate(400deg)`,opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>c.remove()}}};
+ const YUM=['Mjam!','Hap!','Lekker!','Smullen!'];
+ const give=b=>{if(run!=id||left<=0||ok>=GO)return;const f=b.dataset.f,{n,e}=line[0],good=F[f].includes(n);b.className=good?'ok':'no';setTimeout(()=>b.className='',160);toss(b,f,e,good);
+  if(!good){row=0;left-=2;e.classList.remove('bah');e.getBoundingClientRect();e.classList.add('bah');say('Bah!');time();return}
+  ok=Math.min(GO,ok+(n=='Walrus'?2:1));best=Math.max(best,++row);if(row%5==0){left+=3;full=Math.max(full,left);say('+3 sec!')}else say(n=='Walrus'?'Dubbel!':YUM[ok%4]);
+  e.classList.add('fed');setTimeout(()=>e.remove(),460);line.shift();line.forEach((o,k)=>o.e.className='an a'+k);add(3);hud();time();
+  if(ok>=GO){clearInterval(timer);setTimeout(()=>run==id&&over(true,`Alle dieren hebben gegeten. Langste reeks: ${best}.`),650)}};
+ let t0=performance.now();timer=setInterval(()=>{const t=performance.now();left-=(t-t0)/1000;t0=t;time();if(left<=0)over(false,`Je voerde ${ok} dieren. Langste reeks: ${best}.`)},100);
+ S.querySelector('.food').addEventListener('click',e=>{const b=e.target.closest('button');if(b)give(b)});
+ const key=e=>{if(run!=id)return removeEventListener('keydown',key);if(!S.getClientRects().length||/INPUT/.test(e.target.tagName)&&e.target.type=='text')return;const b=S.querySelectorAll('.food button')[+e.key-1];if(b)give(b)};addEventListener('keydown',key)}
+const Q=[['Hoeveel harten heeft een octopus?','3','1','2','8'],['Hoeveel nekwervels heeft een giraf?','7','14','21','35'],['Wat is het grootste dier dat ooit leefde?','Blauwe vinvis','Afrikaanse olifant','T. rex','Walvishaai'],['Welke vogel kan achteruit vliegen?','Kolibrie','Arend','Zwaluw','Uil'],['Waarvoor gebruikt een walrus zijn snorharen?','Eten zoeken op de zeebodem','Zich warm houden','Sturen bij het zwemmen','Geluid maken'],['Hoe heet een groep wolven?','Roedel','Kudde','Zwerm','School'],['Wie broedt het ei uit bij keizerspinguïns?','Het mannetje','Het vrouwtje','De grootouders','Niemand, het ligt in het zand'],['Wie is de naaste familie van de giraf?','Okapi','Zebra','Kameel','Antilope'],['Wat is het snelste landdier?','Jachtluipaard','Leeuw','Struisvogel','Windhond'],['Waar leven ijsberen in het wild?','Rond de Noordpool','Rond de Zuidpool','Aan beide polen','In de Alpen'],['Welke grote kat zwemt graag?','Tijger','Leeuw','Jachtluipaard','Lynx'],['Welk dier heeft vingerafdrukken die op die van mensen lijken?','Koala','Kangoeroe','Wasbeer','Otter'],['Wat eet een rode panda vooral?','Bamboe','Vis','Eucalyptus','Vlees'],
+["Hoe heet een groep leeuwen?","Troep","Kudde","Zwerm","School"],
+["Welk dier slaapt ondersteboven?","Vleermuis","Uil","Egel","Mol"],
+["Hoeveel poten heeft een spin?","8","6","10","12"],
+["Hoeveel poten heeft een insect?","6","4","8","10"],
+["Welk dier bouwt dammen in een rivier?","Bever","Otter","Das","Eend"],
+["Wat is het grootste landdier?","Afrikaanse olifant","Neushoorn","Nijlpaard","Giraf"],
+["Wat is de grootste vogel?","Struisvogel","Emoe","Condor","Pelikaan"],
+["Waar leven kangoeroes in het wild?","Australië","Zuid-Afrika","Brazilië","India"],
+["Waar leven de meeste pinguïns in het wild?","Op het zuidelijk halfrond","Op de Noordpool","In Canada","In Siberië"],
+["Wat eet een koala vooral?","Eucalyptusblad","Bamboe","Vis","Noten"],
+["Hoe ademt een dolfijn?","Met longen","Met kieuwen","Door zijn huid","Door zijn staart"],
+["Wat voor dier is een walvis?","Zoogdier","Vis","Reptiel","Amfibie"],
+["Welk zoogdier legt eieren?","Vogelbekdier","Kangoeroe","Egel","Luiaard"],
+["Bij welk dier is het mannetje zwanger?","Zeepaardje","Zalm","Haai","Goudvis"],
+["Waarvan is de hoorn van een neushoorn gemaakt?","Keratine, zoals je nagels","Bot","Ivoor","Steen"],
+["Wat zijn de slagtanden van een olifant eigenlijk?","Tanden","Botten","Hoorns","Nagels"],
+["Welke kleur heeft de huid van een ijsbeer onder zijn vacht?","Zwart","Wit","Roze","Bruin"],
+["Welke kleur heeft de tong van een giraf?","Donkerpaars","Groen","Geel","Wit"],
+["Hoe slapen zeeotters vaak?","Op hun rug in het water","In een boom","Onder de grond","Rechtop op het strand"],
+["Hoeveel bulten heeft een dromedaris?","1","2","3","Geen"],
+["Wat zit er in de bult van een kameel?","Vet","Water","Zand","Lucht"],
+["Welk dier kan zijn kop het verst draaien?","Uil","Giraf","Kat","Hond"],
+["Hoe vertellen honingbijen elkaar waar bloemen staan?","Met een dans","Met een liedje","Met hun ogen","Met hun angel"],
+["Wie legt de eitjes in een bijenvolk?","De koningin","De werksters","De darren","Alle bijen"],
+["Welke kleur heeft het bloed van een octopus?","Blauw","Rood","Groen","Geel"],
+["Hoeveel armen heeft een octopus?","8","6","10","12"],
+["Welke slang wurgt haar prooi?","Python","Cobra","Adder","Ratelslang"],
+["Waarmee vangt een slang geuren op?","Met haar tong","Met haar staart","Met haar schubben","Met haar ogen"],
+["Wat is de grootste haai?","Walvishaai","Witte haai","Hamerhaai","Tijgerhaai"],
+["Wat eet een walvishaai vooral?","Plankton","Zeehonden","Dolfijnen","Schildpadden"],
+["Welke uil is wit en leeft in het hoge noorden?","Sneeuwuil","Bosuil","Steenuil","Ransuil"],
+["Hoe noem je een dier dat alleen planten eet?","Herbivoor","Carnivoor","Omnivoor","Insecteneter"],
+["Van welk dier stamt de hond af?","Wolf","Vos","Hyena","Beer"],
+["Welke aap leeft in het wild op Borneo en Sumatra?","Orang-oetan","Gorilla","Chimpansee","Baviaan"],
+["In welk werelddeel leven wilde gorilla's?","Afrika","Azië","Zuid-Amerika","Australië"],
+["In welk werelddeel leven wilde tijgers?","Azië","Afrika","Australië","Zuid-Amerika"],
+["Waar leven luiaards in het wild?","Midden- en Zuid-Amerika","Afrika","Australië","Europa"],
+["Hoe heet een groep vissen?","School","Kudde","Roedel","Troep"],
+["Welk dier maakt parels?","Oester","Krab","Zeester","Kwal"],
+["Wat heeft een kwal niet?","Hersenen","Tentakels","Een mond","Netelcellen"],
+["Wie jaagt het vaakst in een groep leeuwen?","De leeuwinnen","De mannetjes","De welpen","De oudste leeuw"],
+["Welke vogel heeft een grote zak aan zijn snavel?","Pelikaan","Ooievaar","Reiger","Zwaan"],
+["Waardoor worden flamingo's roze?","Door hun eten","Door de zon","Door het zout","Door de kou"],
+["Welk zoogdier is het traagst?","Luiaard","Egel","Koala","Nijlpaard"],
+["Welke vogel is het snelst in een duikvlucht?","Slechtvalk","Zwaluw","Duif","Papegaai"],
+["Wat kan een olifant niet?","Springen","Zwemmen","Water spuiten","Modderbaden nemen"],
+["Hoelang is een olifant zwanger?","Bijna 2 jaar","3 maanden","9 maanden","5 jaar"],
+["Hoeveel tenen heeft een struisvogel aan elke poot?","2","3","4","5"],
+["Wat is de kleinste vogel ter wereld?","Bijkolibrie","Winterkoning","Mus","Roodborstje"],
+["Hoe zwaar kan een mannetjeswalrus worden?","Meer dan 1000 kilo","50 kilo","100 kilo","250 kilo"],
+["Hoe helpen slagtanden een walrus?","Hij trekt zich ermee op het ijs","Hij graaft er wortels mee op","Hij ademt erdoor","Hij stuurt ermee in het water"],
+["Welk dier hoort bij de beren?","Reuzenpanda","Koala","Rode panda","Wasbeer"],
+["Wat is bij elke zebra anders?","Het strepenpatroon","Het aantal poten","De kleur van het bloed","Het aantal oren"],
+["Welk dier is een amfibie?","Kikker","Hagedis","Slang","Schildpad"],
+["Kan een schildpad uit zijn schild kruipen?","Nee, het zit vast aan zijn skelet","Ja, elk jaar","Ja, als hij groeit","Ja, om te zwemmen"],
+["Hoe heet een jong paard?","Veulen","Kalf","Lam","Big"]];
+// Pas opnieuw stellen als alle andere vragen geweest zijn
+const ask5=()=>{let u=[];try{u=JSON.parse(get('walrus-quiz','[]'))}catch{}let k=mix(Q.map((_,i)=>i).filter(i=>!u.includes(i)));if(k.length<5){const more=mix(u.filter(i=>!k.includes(i)&&i<Q.length)).slice(0,5-k.length);k=k.concat(more);u=[]}k=k.slice(0,5);put_('walrus-quiz',JSON.stringify(u.concat(k)));return k.map(i=>Q[i])};
+function quiz(id){const L=ask5();let i=0,ok=0;const ask=()=>{const[q,a,...x]=L[i];S.innerHTML=`<div class="hud"><span>Vraag ${i+1} van 5</span><span>${ok} juist</span></div><h3>${q}</h3><div class="opt">${mix([a,...x]).map(o=>`<button>${o}</button>`).join('')}</div>`;
  const box=S.querySelector('.opt');box.onclick=e=>{const b=e.target.closest('button');if(!b)return;box.onclick=null;const y=b.textContent==a;if(y)ok++;else b.className='no';[...box.children].find(c=>c.textContent==a).className='ok';setTimeout(()=>{if(run!=id)return;if(++i<5)ask();else over(ok>3,`Je had er ${ok} van de 5 juist.`)},1100)}};ask()}
 function memo(id){const six=mix(Z).slice(0,6).map(a=>a[1]),C=mix([...six,...six]);let up=[],hit=0,n=0,busy=0;S.innerHTML=`<div class="hud"><span id="mt">0 van 13 beurten</span></div><div class="mem">${C.map((_,i)=>`<button data-i="${i}" aria-label="Kaart ${i+1}">€</button>`).join('')}</div>`;
  const box=S.querySelector('.mem');box.onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.className)return;const t=C[b.dataset.i];b.className='up';b.innerHTML=pic(t);b.setAttribute('aria-label',t);up.push(b);if(up.length<2)return;n++;$('mt').textContent=`${n} van 13 beurten`;const[p,q]=up;up=[];
