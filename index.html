@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-6"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-7"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -187,7 +187,7 @@ $('gm').innerHTML=NAMES.map((t,i)=>`<label><input type="radio" name="gm" id="g${
 $('tot').textContent=eur(tot);$('left').textContent=tot>=GOAL?'Missie geslaagd!':'van € '+GOAL;
 $('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!';
 // Zeeroute: elk dier kleurt van onder naar boven in, de walrus zwemt mee
-const R={100:'Bas kiest het volgende duel',200:'We spreken af in het echt en plannen de keeper day',301:'We boeken samen de keeper day'},star=(on,t='')=>`<path ${t} d="M60 6 76 42 114 46 85 71 94 110 60 89 26 110 35 71 6 46 44 42Z" fill="${on?'#ff4d1f':'#ffc53d'}" stroke="#17110f" stroke-width="7" stroke-linejoin="round"/>`;
+const R={100:'Bas kiest het volgende duel',200:'We spreken af in het echt en plannen de keeper day',301:'Op naar de keeper day!'},star=(on,t='')=>`<path ${t} d="M60 6 76 42 114 46 85 71 94 110 60 89 26 110 35 71 6 46 44 42Z" fill="${on?'#ff4d1f':'#ffc53d'}" stroke="#17110f" stroke-width="7" stroke-linejoin="round"/>`;
 $('rew').innerHTML=Object.entries(R).map(([g,t])=>`<li class="${tot>=g?'got':''}">${svg(star(tot>=g))}<span><b>€ ${g}</b>${t}${tot>=g?' (verdiend!)':''}</span></li>`).join('');
 const BUCKET='<path d="M26 50Q60-10 94 50" fill="none" stroke="#17110f" stroke-width="6"/><path d="M36 52 30 26 44 8 56 26 54 52ZM62 52 66 18 80 4 90 24 82 52Z" fill="#b9ecf5"/><path d="M22 50H98L88 114H32Z" fill="#ff4d1f"/><path d="M60 50H98L88 114H60Z" fill="#c9340c"/><path d="M22 50H98L96 62H24Z" fill="#fff8ea"/>';
 $('sea').innerHTML=A.map(([g,t,,,art],i)=>{const from=i?A[i-1][0]:0,f=Math.max(0,Math.min(1,(tot-from)/(g-from))),a=g==GOAL?BUCKET:art,here=(tot>=from&&tot<g)||(g==GOAL&&tot>=g);
