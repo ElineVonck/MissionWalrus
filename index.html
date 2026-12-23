@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-25"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-24-1"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -148,7 +148,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 </style>
 <section class="v games" data-v="spelen" hidden><div class="in"><div class="pick" id="gm"></div>
 <div id="wl"><div class="ch" id="who" hidden><label><input type="radio" name="who" id="w1" value="team" checked><span>Bas</span></label><label><input type="radio" name="who" id="w2" value="sup"><span>Supporter</span></label><label><input type="radio" name="who" id="w3" value="met"><span>Meters</span></label></div><p id="rule"></p></div>
-<div id="stage"></div><div id="tab" hidden><p id="tmsg"></p><input id="tname" class="live nm" maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam"><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
+<div id="stage"></div><div id="tab" hidden><p id="tmsg"></p><input id="tname" class="live nm" maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam" autocomplete="name" required><input id="tmail" class="live nm" type="email" maxlength="80" placeholder="Jouw e-mail (verplicht)" aria-label="Jouw e-mail (verplicht)" autocomplete="email" required><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
 
 <style>
 .cards{background:var(--ice)}#an{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -161,7 +161,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 .save{background:#fff}#budget{margin-top:16px;background:#ffc53d;padding:12px 16px;font-weight:700}#ide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 clamp(36px,5vw,60px)}@media(max-width:900px){#ide{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 #ide button{border:0;background:var(--ice);color:var(--ink);text-align:left;padding:14px;display:grid;align-content:start;gap:8px;font-size:16px;line-height:1.35}#ide button:hover,#ide [aria-pressed=true]{background:var(--red)}#ide svg{width:72px}#ide b{font:italic 800 28px/.95 var(--cond)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;margin-top:20px}fieldset{border:0;padding:0;margin:0 0 20px}legend,label.l{font-weight:700;padding:0;margin-bottom:8px;display:block}
-html:not(.is-live) .live,.is-live .off{display:none!important}.nm{width:100%;max-width:340px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;font-size:17px}.go:disabled{opacity:.6;cursor:wait}
+html:not(.is-live) .live,.is-live .off{display:none!important}.nm{width:100%;max-width:340px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;font-size:17px}.nm[aria-invalid]{border-color:var(--rust);background:#ffe3da}.go:disabled{opacity:.6;cursor:wait}
 #why{width:100%;border:2px solid var(--ink);border-radius:0;padding:8px 14px;background:#fff;color:var(--ink);font-size:17px}#msg,#dmsg{padding:16px;margin:0 0 14px;overflow-wrap:anywhere;font-size:19px}#msg{background:var(--pale)}
 </style>
 <section class="v save" data-v="sparen" hidden><div class="in"><h2>Zo groeit de pot</h2><p id="budget" class="live"></p><div id="ide"></div>
@@ -206,7 +206,7 @@ html:not(.is-live) .live,.is-live .off{display:none!important}.nm{width:100%;max
 <i class="hrt" style="left:8%;animation-delay:-0s"></i><i class="hrt" style="left:20%;animation-delay:-0.9s"></i><i class="hrt" style="left:32%;animation-delay:-1.5s"></i><i class="hrt" style="left:64%;animation-delay:-0.5s"></i><i class="hrt" style="left:76%;animation-delay:-1.2s"></i><i class="hrt" style="left:90%;animation-delay:-0.2s"></i><div class="cr" id="begc"></div></div>
 <div class="give"><div class="in"><p id="dstat"></p>
 <div class="ch" id="dam"><label><input type="radio" name="do" id="d5" value="5"><span><b>€ 5</b><svg viewBox="0 0 50 26" class="fs"><use href="#fsh" x="0"/></svg><em>Een lekker hapje</em></span></label><label><input type="radio" name="do" id="d10" value="10" checked><span><b>€ 10</b><svg viewBox="0 0 100 26" class="fs"><use href="#fsh" x="0"/><use href="#fsh" x="50"/></svg><em>Een stevige snack</em></span></label><label><input type="radio" name="do" id="d20" value="20"><span><b>€ 20</b><svg viewBox="0 0 200 26" class="fs"><use href="#fsh" x="0"/><use href="#fsh" x="50"/><use href="#fsh" x="100"/><use href="#fsh" x="150"/></svg><em>Een feestmaal</em></span></label><label><input type="radio" name="do" id="d50" value="50"><span><b>€ 50</b><svg viewBox="0 0 300 26" class="fs"><use href="#fsh" x="0"/><use href="#fsh" x="50"/><use href="#fsh" x="100"/><use href="#fsh" x="150"/><use href="#fsh" x="200"/><use href="#fsh" x="250"/></svg><em>Een hele school!</em></span></label></div>
-<p id="dmsg" role="status"></p><div class="row2"><label class="live"><span class="l">Jouw naam (enkel voor de meters)</span><input id="dname" class="nm" maxlength="40"></label><a class="go" id="pay" target="_blank" rel="noopener" hidden>Betaal nu</a><button class="go" id="dcopy">Kopieer berichtje</button><button class="go dk" id="dshare" hidden>Nodig nog iemand uit</button><a class="go dk" href="#spelen" id="supplay">Of speel voor € 1</a></div><p class="fine">Je krijgt een betaalverzoek van Eline of Julie. Betaal alleen als het echt van hen komt.</p></div></div></section>
+<p id="dmsg" role="status"></p><div class="row2"><label class="live"><span class="l">Jouw naam (enkel voor de meters)</span><input id="dname" class="nm" maxlength="40" autocomplete="name" required></label><label class="live"><span class="l">Jouw e-mail (verplicht)</span><input id="dmail" class="nm" type="email" maxlength="80" autocomplete="email" placeholder="naam@voorbeeld.be" required></label><a class="go" id="pay" target="_blank" rel="noopener" hidden>Betaal nu</a><button class="go" id="dcopy">Kopieer berichtje</button><button class="go dk" id="dshare" hidden>Nodig nog iemand uit</button><a class="go dk" href="#spelen" id="supplay">Of speel voor € 1</a></div><p class="fine"><span class="live">Je e-mail dient enkel voor de betaling en komt nooit op de site. </span>Je krijgt een betaalverzoek van Eline of Julie. Betaal alleen als het echt van hen komt.</p></div></div></section>
 
 <style>.log{background:var(--red)}#log{list-style:none;padding:0;margin:22px 0 0}#log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:12px 0;border-top:2px solid var(--ink);font-weight:700}#log .n{font-size:34px}</style>
 <section class="v log" data-v="logboek" hidden><div class="in"><h2>Logboek</h2><ul id="log"></ul></div></section>
@@ -392,7 +392,13 @@ const pay=async(btn,e)=>{const stop=limit(e);if(stop)return{ok:false,fout:stop};
  try{j=await send()}catch{try{j=await send()}catch{j={ok:false,fout:'Geen verbinding. Probeer het later opnieuw.'}}}
  wait_=wait_.filter(x=>x!=w);if(j.ok)take(j);else paint();b.disabled=false;b.textContent=j.ok?'Staat in de pot!':old;if(j.ok&&open.length>had&&!$('dlg').open)e.wie=='Bas'?ice():thanks();return j};
 paintB();
-const names=['dname','tname'];names.forEach(n=>{$(n).value=get('walrus-naam','');$(n).addEventListener('input',()=>{put_('walrus-naam',$(n).value);names.forEach(m=>{if(m!=n)$(m).value=$(n).value})})});
+[[['dname','tname'],'walrus-naam'],[['dmail','tmail'],'walrus-mail']].forEach(([names,key])=>names.forEach(n=>{$(n).value=get(key,'');$(n).addEventListener('input',()=>{$(n).removeAttribute('aria-invalid');put_(key,$(n).value);names.forEach(m=>{if(m!=n)$(m).value=$(n).value})})}));
+// Wie betaalt, geeft altijd een naam en een geldig e-mailadres (de kassa controleert dit ook)
+const MAILOK=/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[a-z]{2,}$/i;
+const payer=(k,msg)=>{const n=$(k+'name'),m=$(k+'mail'),naam=n.value.trim(),mail=m.value.trim(),bad=(f,t)=>{f.setAttribute('aria-invalid','true');f.focus();$(msg).textContent=t;return null};
+ if(!naam)return bad(n,'Vul eerst je naam in, zodat de meters weten wie je bent.');
+ if(!MAILOK.test(mail))return bad(m,mail?'Dit e-mailadres klopt niet. Kijk het even na.':'Vul ook je e-mail in. Zonder e-mail kan je niets in de pot leggen.');
+ return{wie:'Supporter',naam,mail,uitleg:mail}};
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Sparen
@@ -406,7 +412,7 @@ $('am').addEventListener('change',draw);$('why').addEventListener('input',draw);
 const copier=(btn,msg)=>$(btn).addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(msg).textContent);$(btn).textContent='Gekopieerd! Plak het in je chat'}catch{const r=document.createRange();r.selectNodeContents($(msg));const s=getSelection();s.removeAllRanges();s.addRange(r);$(btn).textContent='Tekst geselecteerd, kopieer ze zelf'}});
 const fail=(m,j)=>{$(m).textContent=j.fout||'Er ging iets mis. Probeer opnieuw.'};
 if(LIVE){$('copy').addEventListener('click',async()=>{const j=await pay('copy',legin());if(j.ok){$('why').value='';document.querySelectorAll('#ide button').forEach(b=>b.setAttribute('aria-pressed',false));$('msg').textContent='Gelukt! Kijk op Start hoe ver de walrus zwemt.'}else fail('msg',j)});
-$('dcopy').addEventListener('click',async()=>{const n=$('dname').value.trim();if(!n){$('dname').focus();$('dmsg').textContent='Vul eerst je naam in, zodat de meters weten wie je bent.';return}const j=await pay('dcopy',{wie:'Supporter',naam:n,hoe:'Bijdrage',eur:+document.querySelector('[name=do]:checked').value});if(j.ok)merci(n);else fail('dmsg',j)})}
+$('dcopy').addEventListener('click',async()=>{const w=payer('d','dmsg');if(!w)return;const n=w.naam,j=await pay('dcopy',{...w,hoe:'Bijdrage',eur:+document.querySelector('[name=do]:checked').value});if(j.ok)merci(n);else fail('dmsg',j)})}
 else{copier('copy','msg');copier('dcopy','dmsg')}
 // Betaallink van de bank (https://...). Leeg = enkel het berichtje.
 const PAY='';
@@ -546,7 +552,7 @@ function memo(id){const six=mix([...Z.map(a=>a[1]),...Object.keys(EX).filter(n=>
   else{busy=1;p.classList.add('bad');q.classList.add('bad');setTimeout(()=>{if(run!=id)return;[p,q].forEach(c=>{c.className='';c.setAttribute('aria-label','Kaart '+(+c.dataset.i+1))});busy=n>=13},950)}
   if(n>=13&&hit<6){busy=1;setTimeout(()=>run==id&&over(false,`Je vond ${hit} van de 6 paren.`),1400)}}}
 
-if(LIVE)$('tcopy').addEventListener('click',async()=>{const n=$('tname').value.trim();if(!n){$('tname').focus();$('tmsg').textContent='Vul eerst je naam in, zodat de meters weten wie je bent.';return}const k=Math.min(50,turns),j=await pay('tcopy',{wie:'Supporter',naam:n,hoe:'Speelbeurten',eur:k});if(j.ok){turns-=k;save()}else fail('tmsg',j)});else copier('tcopy','tmsg');$('tzero').addEventListener('click',()=>{turns=0;save()});
+if(LIVE)$('tcopy').addEventListener('click',async()=>{const w=payer('t','tmsg');if(!w)return;const k=Math.min(50,turns),j=await pay('tcopy',{...w,hoe:'Speelbeurten',eur:k});if(j.ok){turns-=k;save()}else fail('tmsg',j)});else copier('tcopy','tmsg');$('tzero').addEventListener('click',()=>{turns=0;save()});
 // Voetbal: [goals, seconden, verdedigers, snelheid verdediging, snelheid keeper]
 const SL=[[5,30,3,130,195],[6,30,3,165,210],[7,30,4,180,225],[8,30,4,215,240],[9,30,5,230,250]];let slvl=Math.min(5,Math.max(1,+get('walrus-voetbal',1)||1)),splay=slvl;
 const raw=t=>EX[t]||Z.find(a=>a[1]==t)[4];
