@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-21"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-22"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -352,22 +352,22 @@ $('icego').addEventListener('click',ice);if(!LIVE)reveal();
 const paint6=()=>{const ul=$('log');ul.innerHTML='';if(!rows.length)ul.innerHTML='<li style="display:block">0 - 0. Wie opent de score?</li>';
 [...rows].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).forEach(x=>{const li=document.createElement('li'),b=document.createElement('span'),t=document.createElement('span'),d=document.createElement('span');b.className='n';b.textContent='+ '+eur(x.eur);t.textContent=x.wie+(x.hoe?': '+x.hoe:'')+(x.paid?'':' (nog te storten)');const[y,m,q]=x.d.split('-');d.textContent=new Date(y,m-1,q).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});li.append(b,t,d);ul.append(li)});};paint6();
 // Inleg opslaan: meteen zichtbaar, daarna bevestigd door de kassa
-const paintB=()=>{const l=Math.max(0,left_());$('budget').textContent=l?`Deze maand kan Bas nog ${eur(l)} verdienen bij zijn meters.`:'De pot van de meters is op voor deze maand. Klusjes en eigen spaargeld tellen altijd mee!'};
+const paintB=()=>{const a=left_('Memory'),b=left_('Matchdag');$('budget').textContent=a+b?`Deze maand kan Bas bij zijn meters nog ${eur(a)} verdienen met spelen en ${eur(b)} met matchen, dierenspots en skills.`:'De potjes van de meters zijn op voor deze maand. Klusjes en eigen spaargeld tellen altijd mee!'};
 const paint=()=>{calc();paintB();paint1();paint2();paint3();paint7();paint4();paint5();paint6();stat();if(!$('beg').classList.contains('yay')&&!wait_.length)sup();if(S.classList.contains('whome'))home()};
-const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){srv=j.versie||0;if(j.duels){duels=j.duels;put_('walrus-duels',JSON.stringify(duels))}remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));if(!wait_.length){calc();if(seen>open.length){seen=open.length;put_('walrus-dieren',seen)}}paint()}return j};
+const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){srv=j.versie||0;if(j.grens)grens={spelen:+j.grens.spelen||0,rest:+j.grens.rest||0};if(j.duels){duels=j.duels;put_('walrus-duels',JSON.stringify(duels))}remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));if(!wait_.length){calc();if(seen>open.length){seen=open.length;put_('walrus-dieren',seen)}}paint()}return j};
 const load=()=>LIVE&&!wait_.length&&fetch(API).then(r=>r.json()).then(j=>{if(!wait_.length){take(j);reveal()}}).catch(()=>{});
 load();document.addEventListener('visibilitychange',()=>document.hidden||load());
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 // Limieten voor wat de meters betalen (zelfde regels als in de kassa)
-const WEEK={Voedertijd:1,Dierenquiz:1,Memory:1,Voetbal:1,Basket:1,Matchdag:2,Dierenspot:1},MONTH={'Nieuwe skill':1},CAP=18;
+const WEEK={Voedertijd:1,Dierenquiz:1,Memory:1,Voetbal:1,Basket:1,Matchdag:2,Dierenspot:1},MONTH={'Nieuwe skill':1},PLAY=['Voedertijd','Dierenquiz','Memory','Voetbal','Basket'];let grens={spelen:13,rest:10};
 const mon=k=>{const[y,m,d]=k.split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);return x.toISOString().slice(0,10)};
-const mine=()=>rows.filter(x=>x.wie=='Bas'&&FIX[x.hoe]&&x.hoe!='Maandduel'),left_=()=>CAP-mine().filter(x=>x.d.slice(0,7)==today().slice(0,7)).reduce((t,x)=>t+x.eur,0);
+const mine=()=>rows.filter(x=>x.wie=='Bas'&&FIX[x.hoe]&&x.hoe!='Maandduel'),left_=h=>{const m=mine().filter(x=>x.d.slice(0,7)==today().slice(0,7)),g=PLAY.includes(h),sum=l=>l.reduce((t,x)=>t+x.eur,0),l=(g?grens.spelen:grens.rest)-sum(m.filter(x=>PLAY.includes(x.hoe)==g));return Math.max(0,srv<6?Math.min(l,18-sum(m)):l)};
 const limit=e=>{if(e.wie!='Bas'||!FIX[e.hoe]||e.hoe=='Maandduel')return'';if((e.hoe=='Voetbal'||e.hoe=='Basket')&&srv<5)return`${e.hoe} telt binnenkort mee voor de pot. Oefen alvast!`;const t=today(),h=e.hoe,z=mine().filter(x=>x.hoe==h);
  if(WEEK[h]&&z.filter(x=>mon(x.d)==mon(t)).length>=WEEK[h])return`${h} telde deze week al ${WEEK[h]>1?WEEK[h]+' keer ':''}mee. Volgende week kan het opnieuw.`;
  if(MONTH[h]&&z.filter(x=>x.d.slice(0,7)==t.slice(0,7)).length>=MONTH[h])return`${h} telde deze maand al mee. Volgende maand kan het opnieuw.`;
- return left_()<=0?'De pot van de meters is op voor deze maand. Volgende maand kan het opnieuw.':''};
+ return left_(h)<=0?`Het potje voor ${PLAY.includes(h)?'de spelen':'matchen, dierenspots en skills'} is op voor deze maand. Volgende maand kan het opnieuw.`:''};
 const pay=async(btn,e)=>{const stop=limit(e);if(stop)return{ok:false,fout:stop};const b=$(btn),id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),old=b.textContent;b.disabled=true;b.textContent='Even geduld';const had=open.length;
- const w={d:today(),wie:e.wie,eur:FIX[e.hoe]&&e.wie!='Supporter'?(e.wie=='Bas'&&e.hoe!='Maandduel'?Math.min(cost(e),left_()):cost(e)):e.eur,hoe:e.hoe,id};wait_.push(w);paint();
+ const w={d:today(),wie:e.wie,eur:FIX[e.hoe]&&e.wie!='Supporter'?(e.wie=='Bas'&&e.hoe!='Maandduel'?Math.min(cost(e),left_(e.hoe)):cost(e)):e.eur,hoe:e.hoe,id};wait_.push(w);paint();
  const send=()=>fetch(API,{method:'POST',body:JSON.stringify({...e,id})}).then(r=>r.json());let j;
  try{j=await send()}catch{try{j=await send()}catch{j={ok:false,fout:'Geen verbinding. Probeer het later opnieuw.'}}}
  wait_=wait_.filter(x=>x!=w);if(j.ok)take(j);else paint();b.disabled=false;b.textContent=j.ok?'Staat in de pot!':old;if(j.ok&&open.length>had&&!$('dlg').open)e.wie=='Bas'?ice():thanks();return j};
