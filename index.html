@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-23"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-24"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -37,7 +37,7 @@ h2{font-size:clamp(42px,7vw,68px)}p{margin:0}svg{display:block}button,input{font
 h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowrap;letter-spacing:-.01em}
 .hero>svg{width:100%;height:auto;max-height:72vh;margin-top:-.4vw;position:relative}
 @media(max-width:640px){h1{font-size:33vw;white-space:normal}.hero svg{margin-top:-1vw}}
-#big{cursor:pointer;touch-action:manipulation}#big:focus-visible{outline-offset:-6px}
+@media(hover:hover){#big.vis{cursor:none}}#big{cursor:pointer;touch-action:manipulation}#big:focus-visible{outline-offset:-6px}
 #big .hd{transform-box:fill-box;transform-origin:50% 100%}#big .hd.eat{animation:eat .5s}@keyframes eat{25%{transform:scale(1.05,.92)}55%{transform:scale(.96,1.06)}80%{transform:scale(1.03,.97)}}
 .hero g[class]{will-change:transform}.wv{animation:wv 5s linear infinite}.wv.b{animation-duration:8s;animation-direction:reverse}@keyframes wv{to{transform:translateX(-90px)}}
 .ice{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(7px)}}.bb{animation:fl 4s ease-in-out infinite}.b2{animation-delay:-2s}
@@ -67,7 +67,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 <g transform="translate(0 462)"><g class="sw1"><g fill="#ffc53d"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/><g transform="translate(62 18) scale(.8)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(70 -16) scale(.7)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(118 4) scale(.85)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g></g></g></g>
 <g transform="translate(0 486)"><g class="sw2"><path d="M0 0Q30-34 74-14L96-20 104-6 90 4 74 8Q34 18 0 0Z" fill="#2f7d3b"/><path d="M14-8Q38-24 66-10L58 2Q34 8 14-8Z" fill="#4fa34a"/><path d="M58 6 44 28 32 26 40 8ZM12 4 0 18-8 12 0 0Z" fill="#4fa34a"/><circle cx="96" cy="-10" r="2.500" fill="#17110f"/></g></g>
 <g transform="translate(0 500)"><g class="sw3"><g fill="#ff7a4f"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/><g transform="translate(56 -14) scale(.75)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g><g transform="translate(64 12) scale(.7)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z"/></g></g></g></g>
-<g id="toss"></g></svg></section>
+<g id="toss"></g><g id="cfish" visibility="hidden" pointer-events="none"><g transform="scale(1.7) translate(-23 0)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z" fill="#ffc53d" stroke="#17110f" stroke-width="1.500"/><path d="M0 0H43L46 13 34 3Q14 14 0 0Z" fill="#e89a1c"/><circle cx="9" cy="-2" r="2.500" fill="#17110f"/></g></g></svg></section>
 
 <style>
 .score{background:linear-gradient(#0b7f97,#075a70);color:#fff;padding:6px max(4vw,16px) clamp(24px,3vw,40px);overflow:hidden}
@@ -309,13 +309,13 @@ $('supplay').addEventListener('click',()=>choose('w2'));
 const V=[...document.querySelectorAll('[data-v]')],show=()=>{const h=location.hash.slice(1),v=V.some(s=>s.dataset.v==h)?h:'start';V.forEach(s=>s.hidden=s.dataset.v!=v);document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 $('pg1').innerHTML=$('pg2').innerHTML=Z.find(a=>a[1]=='Pinguïn')[4];$('pail').innerHTML=BUCKET;
-let fed=0;const throwFish=x0=>{const T=$('toss'),hd=$('big').querySelector('.hd'),ns='http://www.w3.org/2000/svg',quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=(h)=>{const g=document.createElementNS(ns,'g');g.innerHTML=h;T.append(g);return g};
+let fed=0;const throwFish=(x0,ys)=>{const T=$('toss'),hd=$('big').querySelector('.hd'),ns='http://www.w3.org/2000/svg',quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=(h)=>{const g=document.createElementNS(ns,'g');g.innerHTML=h;T.append(g);return g};
  const eat=()=>{fed++;if(quiet){hd.classList.remove('eat');hd.getBoundingClientRect();hd.classList.add('eat');return}
   for(let k=0;k<8;k++){const c=mk('<path d="M-6-5 7-4 4 7-5 5Z" fill="#b9ecf5"/>'),a=k/8*6.28;c.animate([{transform:'translate(362px,290px)'},{transform:`translate(${362+Math.cos(a)*120}px,${250+Math.sin(a)*70}px) rotate(200deg)`,offset:.55},{transform:`translate(${362+Math.cos(a)*160}px,${380+Math.sin(a)*50}px) rotate(400deg)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>c.remove()}
   const w=fed%6==0?'Buuurp!':['Mjam!','Hap!','Nog één!'][fed%3],t=mk(`<text text-anchor="middle" style="font:italic 800 58px 'Barlow Condensed','Arial Narrow',sans-serif;paint-order:stroke" fill="#ff4d1f" stroke="#fff" stroke-width="10" stroke-linejoin="round">${w}</text>`);t.animate([{transform:'translate(560px,130px) scale(.5)',opacity:0},{transform:'translate(570px,110px) scale(1.1)',opacity:1,offset:.3},{transform:'translate(575px,70px)',opacity:0}],{duration:1000}).onfinish=()=>t.remove()};
  if(quiet)return eat();
- const f=mk('<g transform="scale(1.7) translate(-23 0)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z" fill="#ffc53d"/><path d="M0 0H43L46 13 34 3Q14 14 0 0Z" fill="#e89a1c"/><circle cx="9" cy="-2" r="2.500" fill="#17110f"/></g>'),x1=374,y1=318,y0=500,K=[],turn=x0<x1?-300:420;
- for(let k=0;k<=14;k++){const p=k/14;K.push({transform:`translate(${x0+(x1-x0)*p}px,${y0+(y1-y0)*p-Math.sin(p*3.1416)*250}px) rotate(${turn*p}deg) scale(${1-.12*p})`})}
+ const f=mk('<g transform="scale(1.7) translate(-23 0)"><path d="M0 0Q14-14 34-3L46-13 43 0 46 13 34 3Q14 14 0 0Z" fill="#ffc53d"/><path d="M0 0H43L46 13 34 3Q14 14 0 0Z" fill="#e89a1c"/><circle cx="9" cy="-2" r="2.500" fill="#17110f"/></g>'),x1=374,y1=318,y0=ys??500,arc=ys===undefined?250:Math.max(60,Math.min(200,ys-170)),K=[],turn=x0<x1?-300:420;
+ for(let k=0;k<=14;k++){const p=k/14;K.push({transform:`translate(${x0+(x1-x0)*p}px,${y0+(y1-y0)*p-Math.sin(p*3.1416)*arc}px) rotate(${turn*p}deg) scale(${1-.12*p})`})}
  const go=(id,k,o)=>$(id).animate(k,{fill:'forwards',easing:'ease-out',...o});
  go('mth',[{transform:'scaleY(0)'},{transform:'scaleY(1.25)'}],{duration:260,delay:250});
  f.animate(K,{duration:680,easing:'linear',fill:'forwards'}).onfinish=()=>{
@@ -328,7 +328,14 @@ let fed=0;const throwFish=x0=>{const T=$('toss'),hd=$('big').querySelector('.hd'
     hd.classList.remove('eat');hd.getBoundingClientRect();hd.classList.add('eat');
     go('lid',[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:1250,delay:420,fill:'none'});
     go('tng',[{opacity:1,transform:'rotate(-88deg) scaleY(.2)'},{opacity:1,transform:'rotate(-74deg) scaleY(1.25)',offset:.18},{opacity:1,transform:'rotate(0deg) scaleY(1.05)',offset:.5},{opacity:1,transform:'rotate(74deg) scaleY(1.25)',offset:.82},{opacity:1,transform:'rotate(88deg) scaleY(.2)'}],{duration:950,delay:520,fill:'none',easing:'ease-in-out'})}}}};
-$('big').addEventListener('click',e=>{let x=690;if(e.clientX){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('big').getScreenCTM().inverse());x=Math.max(-300,Math.min(1200,Math.abs(p.x-362)<90?690:p.x))}throwFish(x)});
+// De muis is een vis: hij zwemt mee met de cursor en vertrekt bij een klik
+const CF=$('cfish'),pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform($('big').getScreenCTM().inverse());let cx=0,cy=0,tilt=0,gone=0;
+const putF=()=>CF.setAttribute('transform',`translate(${cx} ${cy}) rotate(${tilt}) scale(${cx<362?-1:1} 1)`),hideF=()=>{CF.setAttribute('visibility','hidden');$('big').classList.remove('vis')};
+$('big').addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const p=pt(e);tilt=Math.max(-35,Math.min(35,tilt*.7+(p.y-cy)*(p.x<362?1:-1)*.9));cx=p.x;cy=p.y;putF();$('big').classList.add('vis');if(performance.now()>gone)CF.setAttribute('visibility','visible')});
+$('big').addEventListener('pointerleave',hideF);
+$('big').addEventListener('click',e=>{if(!e.clientX)return throwFish(690);const p=pt(e),x=Math.max(-300,Math.min(1200,p.x)),near=Math.hypot(p.x-374,p.y-318)<90;
+ if(e.pointerType=='mouse'){if(near)throwFish(690);else throwFish(x,p.y);CF.setAttribute('visibility','hidden');gone=performance.now()+650;setTimeout(()=>{if($('big').classList.contains('vis')&&performance.now()>=gone-20){tilt=0;putF();CF.setAttribute('visibility','visible')}},670)}
+ else throwFish(Math.abs(p.x-362)<90?690:x)});
 for(const i of['big'])$(i).addEventListener('mousedown',e=>e.preventDefault());
 $('big').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();throwFish(690)}});
 
