@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-11"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-12"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -212,7 +212,7 @@ A.sort((a,b)=>a[0]-b[0]);
 const svg=s=>`<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`,EX={Walrus:A[A.length-1][4],Bal:'<circle cx="60" cy="60" r="50" fill="#ffab2e"/><path d="M60 10A50 50 0 0 1 60 110Z" fill="#f08c12"/><path d="M10 60H110M60 10V110M26 24Q52 60 26 96M94 24Q68 60 94 96" fill="none" stroke="#17110f" stroke-width="6"/><circle cx="60" cy="60" r="50" fill="none" stroke="#17110f" stroke-width="6"/>'};
 const Z=A.slice(0,-1),pic=t=>svg(EX[t]||Z.find(a=>a[1]==t)[4]);
 // Kassa: webadres van het Google-script. Leeg = enkel berichtjes kopiëren.
-const API='';
+const API='https://script.google.com/macros/s/AKfycbxWVwxYSmzA6Uw__VlOsYPbaxDZ3dhNTT7uvTehqP_IjrKznvNLCLCaDLTxOAG-pEeZ5A/exec';
 const LIVE=!!API&&(location.hostname.endsWith('github.io')||location.hostname=='localhost');if(LIVE)document.documentElement.classList.add('is-live');
 const FIX={Matchdag:1,Maandduel:2,'Nieuwe skill':2,Dierenspot:1,Voedertijd:1,Dierenquiz:1,Memory:1};
 let remote=[],wait_=[],rows,tot,open,nxt;try{remote=LIVE&&JSON.parse(get('walrus-kassa','[]'))||[]}catch{}
