@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl-BE" data-build="2026-12-23-7"><head><meta charset="utf-8">
+<html lang="nl-BE" data-build="2026-12-23-8"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missie Walrus</title>
@@ -106,7 +106,7 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 <g id="ball"><circle r="25" fill="#ffab2e"/><path d="M0-25A25 25 0 0 1 0 25Z" fill="#f08c12"/><path d="M-25 0H25M0-25V25M-17-18Q-4 0-17 18M17-18Q4 0 17 18" fill="none" stroke="#17110f" stroke-width="3"/><circle r="25" fill="none" stroke="#17110f" stroke-width="3"/></g>
 <g id="hoop" fill="none"><path id="nt" d="M358 170 374 216M378 174 386 218M400 176V219M422 174 414 218M442 170 426 216M361 180 386 200 412 218M439 180 414 200 388 218M372 212 395 190 420 176M428 212 405 190 380 176" stroke="#fff" stroke-width="3.500"/><path d="M356 166Q360 176 400 177 440 176 444 166" stroke="#17110f" stroke-width="8"/></g>
 </svg><div class="play"><span id="say" aria-live="polite">Tik om te schieten als de walrus even opzij is.</span><span id="rec">Raak: 0</span></div></div>
-<div id="tab" hidden><p id="tmsg"></p><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
+<div id="tab" hidden><p id="tmsg"></p><input id="tname" class="live nm" maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam"><button class="go" id="tcopy">Kopieer berichtje</button><button class="go" id="tzero">Zet teller op nul</button></div></div></section>
 
 <style>
 .cards{background:var(--ice)}#an{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -119,11 +119,12 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 .save{background:#fff}#ide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 clamp(36px,5vw,60px)}@media(max-width:900px){#ide{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 #ide button{border:0;background:var(--ice);color:var(--ink);text-align:left;padding:14px;display:grid;align-content:start;gap:8px;font-size:16px;line-height:1.35}#ide button:hover,#ide [aria-pressed=true]{background:var(--red)}#ide svg{width:72px}#ide b{font:italic 800 28px/.95 var(--cond)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;margin-top:20px}fieldset{border:0;padding:0;margin:0 0 20px}legend,label.l{font-weight:700;padding:0;margin-bottom:8px;display:block}
+html:not(.is-live) .live,.is-live .off{display:none!important}.nm{width:100%;max-width:340px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;font-size:17px}.go:disabled{opacity:.6;cursor:wait}
 #why{width:100%;border:2px solid var(--ink);border-radius:0;padding:8px 14px;background:#fff;color:var(--ink);font-size:17px}#msg,#dmsg{padding:16px;margin:0 0 14px;overflow-wrap:anywhere;font-size:19px}#msg{background:var(--pale)}
 </style>
 <section class="v save" data-v="sparen" hidden><div class="in"><h2>Zo groeit de pot</h2><div id="ide"></div>
 <h2 id="leg">Leg in</h2><div class="form"><div><fieldset><legend>Hoeveel?</legend><div class="ch" id="am"><label><input type="radio" name="am" id="a1" value="1"><span>€ 1</span></label><label><input type="radio" name="am" id="a2" value="2"><span>€ 2</span></label><label><input type="radio" name="am" id="a5" value="5" checked><span>€ 5</span></label><label><input type="radio" name="am" id="a10" value="10"><span>€ 10</span></label><label><input type="radio" name="am" id="a20" value="20"><span>€ 20</span></label></div></fieldset><label class="l" for="why">Waarvan?</label><input id="why" maxlength="80" placeholder="Kies hierboven of typ zelf"></div>
-<div><p class="l" style="font-weight:700;margin-bottom:8px">Stuur dit naar je meters</p><p id="msg"></p><button class="go" id="copy">Kopieer berichtje</button></div></div></div></section>
+<div><fieldset class="live"><legend>Wie legt in?</legend><div class="ch" id="by"><label><input type="radio" name="by" id="b1" value="Bas" checked><span>Bas</span></label><label><input type="radio" name="by" id="b2" value="Eline"><span>Eline</span></label><label><input type="radio" name="by" id="b3" value="Julie"><span>Julie</span></label></div></fieldset><p class="off" style="font-weight:700;margin-bottom:8px">Stuur dit naar je meters</p><p id="msg"></p><button class="go" id="copy">Kopieer berichtje</button></div></div></div></section>
 
 <style>
 .duel{background:var(--ice)}#now{background:var(--ink);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 32px;align-items:center;padding:clamp(18px,3vw,32px);margin:22px 0 14px}#now svg{width:clamp(110px,16vw,190px)}#now h3{font-size:clamp(36px,5vw,60px);margin:4px 0 10px}#now p{font-size:18px}#vs{display:flex;gap:12px;text-align:center;font-weight:700}#vs div{background:var(--red);color:var(--ink);padding:14px 10px 10px;width:92px}#vs .n{display:block;font-size:76px;line-height:.85;margin-bottom:6px}
@@ -133,8 +134,8 @@ h1{font-size:min(17.5vw,270px);line-height:.8;padding-top:.16em;white-space:nowr
 <section class="v duel" data-v="duels" hidden><div class="in"><h2>Drie spelers, één winnaar</h2><p style="margin-top:8px;font-weight:700">Elke maand spelen we met z’n drieën. De laatste legt € 2 in.</p><div id="now"></div><div id="du"></div></div></section>
 
 <style>.sup{background:var(--ink);color:#fff}.sup .ch input:checked+span{background:var(--red);color:var(--ink)}#dmsg{background:#3a2d28}.steps{margin:0;padding:0;list-style:none}.steps li{padding:13px 0;border-top:2px solid #5a4740}.steps b{display:block;font:italic 800 28px/1.1 var(--cond);color:var(--ice)}</style>
-<section class="v sup dark" data-v="supporter" hidden><div class="in"><h2>Word supporter</h2><div class="form"><div><fieldset><legend>Jouw bijdrage</legend><div class="ch" id="dam"><label><input type="radio" name="do" id="d5" value="5"><span>€ 5</span></label><label><input type="radio" name="do" id="d10" value="10" checked><span>€ 10</span></label><label><input type="radio" name="do" id="d20" value="20"><span>€ 20</span></label><label><input type="radio" name="do" id="d50" value="50"><span>€ 50</span></label></div></fieldset><p id="dmsg"></p><a class="go" id="pay" target="_blank" rel="noopener" hidden>Betaal nu</a> <button class="go" id="dcopy">Kopieer berichtje</button></div>
-<ul class="steps"><li><b>Stuur het berichtje</b>Naar de meters, van wie je deze pagina kreeg.</li><li><b>Krijg een betaalverzoek</b>Betaal alleen als het echt van hen komt.</li><li><b>Kom op het scorebord</b>Als “Supporter”, zonder je naam.</li></ul></div>
+<section class="v sup dark" data-v="supporter" hidden><div class="in"><h2>Word supporter</h2><div class="form"><div><fieldset><legend>Jouw bijdrage</legend><div class="ch" id="dam"><label><input type="radio" name="do" id="d5" value="5"><span>€ 5</span></label><label><input type="radio" name="do" id="d10" value="10" checked><span>€ 10</span></label><label><input type="radio" name="do" id="d20" value="20"><span>€ 20</span></label><label><input type="radio" name="do" id="d50" value="50"><span>€ 50</span></label></div></fieldset><div class="live" style="margin-bottom:16px"><label class="l" for="dname">Jouw naam (ziet enkel de meters)</label><input id="dname" class="nm" maxlength="40"></div><p id="dmsg"></p><a class="go" id="pay" target="_blank" rel="noopener" hidden>Betaal nu</a> <button class="go" id="dcopy">Kopieer berichtje</button></div>
+<ul class="steps live"><li><b>Zet je bedrag in de pot</b>Het staat meteen op het scorebord, zonder je naam.</li><li><b>Krijg een betaalverzoek</b>Betaal alleen als het echt van de meters komt.</li></ul><ul class="steps off"><li><b>Stuur het berichtje</b>Naar de meters, van wie je deze pagina kreeg.</li><li><b>Krijg een betaalverzoek</b>Betaal alleen als het echt van hen komt.</li><li><b>Kom op het scorebord</b>Als “Supporter”, zonder je naam.</li></ul></div>
 <p style="margin-top:28px"><a class="go" href="#spelen" id="supplay" style="background:var(--ice)">Of speel voor € 1 per beurt</a></p></div></section>
 
 <style>.log{background:var(--red)}#log{list-style:none;padding:0;margin:22px 0 0}#log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:12px 0;border-top:2px solid var(--ink);font-weight:700}#log .n{font-size:34px}</style>
@@ -178,21 +179,26 @@ const A=[
 A.sort((a,b)=>a[0]-b[0]);
 const svg=s=>`<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`,EX={Walrus:A[A.length-1][4],Bal:'<circle cx="60" cy="60" r="50" fill="#ffab2e"/><path d="M60 10A50 50 0 0 1 60 110Z" fill="#f08c12"/><path d="M10 60H110M60 10V110M26 24Q52 60 26 96M94 24Q68 60 94 96" fill="none" stroke="#17110f" stroke-width="6"/><circle cx="60" cy="60" r="50" fill="none" stroke="#17110f" stroke-width="6"/>'};
 const Z=A.slice(0,-1),pic=t=>svg(EX[t]||Z.find(a=>a[1]==t)[4]);
-const tot=data.reduce((s,x)=>s+x.eur,0),open=A.filter(a=>tot>=a[0]),nxt=A.find(a=>tot<a[0]);
+// Kassa: webadres van het Google-script. Leeg = enkel berichtjes kopiëren.
+const API='';
+const LIVE=!!API&&(location.hostname.endsWith('github.io')||location.hostname=='localhost');if(LIVE)document.documentElement.classList.add('is-live');
+const FIX={Matchdag:1,Maandduel:2,'Nieuwe skill':2,Dierenspot:1,Voedertijd:1,Dierenquiz:1,Memory:1};
+let remote=[],wait_=[],rows,tot,open,nxt;try{remote=LIVE&&JSON.parse(get('walrus-kassa','[]'))||[]}catch{}
+const calc=()=>{rows=[...data.map(x=>({paid:true,...x})),...remote,...wait_.filter(w=>!remote.some(x=>x.id==w.id))];tot=Math.round(rows.reduce((s,x)=>s+x.eur,0)*100)/100;open=A.filter(a=>tot>=a[0]);nxt=A.find(a=>tot<a[0])};calc();
 
 // Menu en overzicht
 $('nav').innerHTML=[['start','Start','Walrus'],['spelen','Spelen','Leeuw'],['dieren','Team','Wolf'],['sparen','Sparen','Olifant'],['duels','Duels','Tijger'],['supporter','Steun','Pinguïn']].map(([h,t,p])=>`<a href="#${h}">${pic(p)}${t}</a>`).join('');
 const NAMES=['Voedertijd','Dierenquiz','Memory','Basket'],ICON=['Leeuw','Uil','Rode panda','Bal'];
 $('gm').innerHTML=NAMES.map((t,i)=>`<label><input type="radio" name="gm" id="g${i+1}" value="${i}"${i?'':' checked'}><span>${pic(ICON[i])}${t}</span></label>`).join('');
-$('tot').textContent=eur(tot);$('left').textContent=tot>=GOAL?'Missie geslaagd!':'van € '+GOAL;
-$('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!';
+const paint1=()=>{$('tot').textContent=eur(tot);$('left').textContent=tot>=GOAL?'Missie geslaagd!':'van € '+GOAL;
+$('next').innerHTML=nxt?`Nog ${eur(nxt[0]-tot)}<br>tot ${nxt[0]==GOAL?'de keeper day':'het volgende dier'}`:'Iedereen is er!'};paint1();
 // Zeeroute: elk dier kleurt van onder naar boven in, de walrus zwemt mee
 const R={100:'Bas kiest het volgende duel',200:'We spreken af in het echt en plannen de keeper day',301:'Op naar de keeper day!'},star=(on,t='')=>`<path ${t} d="M60 6 76 42 114 46 85 71 94 110 60 89 26 110 35 71 6 46 44 42Z" fill="${on?'#ff4d1f':'#ffc53d'}" stroke="#17110f" stroke-width="7" stroke-linejoin="round"/>`;
-$('rew').innerHTML=Object.entries(R).map(([g,t])=>`<li class="${tot>=g?'got':''}">${svg(star(tot>=g))}<span><b>€ ${g}</b>${t}${tot>=g?' (verdiend!)':''}</span></li>`).join('');
+const paint2=()=>{$('rew').innerHTML=Object.entries(R).map(([g,t])=>`<li class="${tot>=g?'got':''}">${svg(star(tot>=g))}<span><b>€ ${g}</b>${t}${tot>=g?' (verdiend!)':''}</span></li>`).join('')};paint2();
 const BUCKET='<path d="M26 50Q60-10 94 50" fill="none" stroke="#17110f" stroke-width="6"/><path d="M36 52 30 26 44 8 56 26 54 52ZM62 52 66 18 80 4 90 24 82 52Z" fill="#b9ecf5"/><path d="M22 50H98L88 114H32Z" fill="#ff4d1f"/><path d="M60 50H98L88 114H60Z" fill="#c9340c"/><path d="M22 50H98L96 62H24Z" fill="#fff8ea"/>';
-$('sea').innerHTML=A.map(([g,t,,,art],i)=>{const from=i?A[i-1][0]:0,f=Math.max(0,Math.min(1,(tot-from)/(g-from))),a=g==GOAL?BUCKET:art,here=(tot>=from&&tot<g)||(g==GOAL&&tot>=g);
+const paint3=()=>{$('sea').innerHTML=A.map(([g,t,,,art],i)=>{const from=i?A[i-1][0]:0,f=Math.max(0,Math.min(1,(tot-from)/(g-from))),a=g==GOAL?BUCKET:art,here=(tot>=from&&tot<g)||(g==GOAL&&tot>=g);
 return `<div class="cell ${f==1?'done':''}"><svg viewBox="-6 0 132 152" aria-hidden="true"><path d="M-2 122 12 108H108L122 122 104 144 58 151 18 143Z" fill="#7cc6d2"/><path d="M-2 122 12 108H108L122 122 60 129Z" fill="#eef8fa"/><g style="filter:brightness(0)" opacity=".42">${a}</g><clipPath id="cp${i}"><rect x="-6" y="${118-118*f}" width="132" height="${118*f}"/></clipPath><g clip-path="url(#cp${i})">${a}</g>${R[g]?star(f==1,'transform="translate(88 -2) scale(.32)"'):''}</svg><b>€ ${g}</b><div class="lane" style="--p:${f*100}%">${here?pic('Walrus'):''}</div></div>`}).join('');
-$('sea').setAttribute('aria-label',`${eur(tot)} van € ${GOAL} gespaard, ${open.length} van ${A.length} mijlpalen gehaald. Bekijk het team.`);
+$('sea').setAttribute('aria-label',`${eur(tot)} van € ${GOAL} gespaard, ${open.length} van ${A.length} mijlpalen gehaald. Bekijk het team.`)};paint3();
 
 const D=[['2027-01','Memory','Rode panda','Speel het spel op deze site. Minste beurten wint.'],['2027-02','Papierbak-basket','Bal','Tien worpen met een prop papier. Meeste raak wint.'],['2027-03','Dierenspot-race','Wolf','Eén weekend, zoveel mogelijk verschillende dieren op foto.'],['2027-04','Dierenquiz','Uil','Drie rondes op deze site. Meeste juiste antwoorden wint.'],['2027-05','Vrije worpen','Bal','Tien vrije worpen op film. De meters mogen dichterbij staan.'],['2027-06','Bekerflip','Pinguïn','Laat een beker ondersteboven landen. Verste afstand wint.'],['2027-07','Dierengeluiden','Gorilla','Doe vijf dieren na in spraakberichtjes. Meeste geraden wint.'],['2027-08','Trickshot','Tijger','Eén filmpje, om het even wat. De familie stemt.'],['2027-09','Grote finale','Walrus','Voedertijd, Dierenquiz en Memory. Best of three.']];
 const P=['Bas','Eline','Julie'];
@@ -200,7 +206,7 @@ const mn=k=>{const[y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString
 $('now').innerHTML=`${pic(cur[2])}<div><p>${cur[0]==ym?'Duel van de maand':'Volgend duel'}: ${mn(cur[0])}</p><h3>${cur[1]}</h3><p>${cur[3]}</p></div><div id="vs">${P.map(p=>`<div><span class="n">${W(p)}</span>${p}</div>`).join('')}</div>`;
 $('du').innerHTML=D.map(d=>`<article class="${d==cur?'cur':''}">${pic(d[2])}<div><p class="m">${mn(d[0])}</p><h3>${d[1]}</h3><p>${d[3]}</p>${wins[d[0]]?`<p class="m">Gewonnen door ${wins[d[0]]}</p>`:''}</div></article>`).join('');
 
-$('hub').innerHTML=NAMES.map((t,i)=>`<a class="g" href="#spelen" data-g="${i+1}">${pic(ICON[i])}<span><b>${t}</b><span>${['25 seconden','5 vragen','6 paren','Schiet raak'][i]}</span></span></a>`).join('')+[['dieren','Het team','Wolf',`${open.length} van ${A.length} vrijgespeeld`],['sparen','Zo groeit de pot','Olifant','8 manieren om te sparen'],['duels','Maandduel','Tijger',`${mn(cur[0])}: ${cur[1]}`],['supporter','Supporter','Pinguïn','Voor familie en vrienden'],['logboek','Logboek','Giraf',data.length?`${data.length} ${data.length==1?'inleg':'keer ingelegd'}`:'Nog leeg']].map(([h,t,p,s])=>`<a href="#${h}">${pic(p)}<span><b>${t}</b><span>${s}</span></span></a>`).join('');
+const paint4=()=>{$('hub').innerHTML=NAMES.map((t,i)=>`<a class="g" href="#spelen" data-g="${i+1}">${pic(ICON[i])}<span><b>${t}</b><span>${['25 seconden','5 vragen','6 paren','Schiet raak'][i]}</span></span></a>`).join('')+[['dieren','Het team','Wolf',`${open.length} van ${A.length} vrijgespeeld`],['sparen','Zo groeit de pot','Olifant','8 manieren om te sparen'],['duels','Maandduel','Tijger',`${mn(cur[0])}: ${cur[1]}`],['supporter','Supporter','Pinguïn','Voor familie en vrienden'],['logboek','Logboek','Giraf',rows.length?`${rows.length} keer ingelegd`:'Nog leeg']].map(([h,t,p,s])=>`<a href="#${h}">${pic(p)}<span><b>${t}</b><span>${s}</span></span></a>`).join('')};paint4();
 $('hub').addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a)choose('g'+a.dataset.g)});
 const choose=id=>{const g=$(id);if(!g.checked){g.checked=true;g.dispatchEvent(new Event('change',{bubbles:true}))}};
 $('supplay').addEventListener('click',()=>choose('w2'));
@@ -209,7 +215,7 @@ addEventListener('hashchange',show);show();
 $('big').addEventListener('click',()=>{const b=$('big');b.classList.remove('nod');b.getBoundingClientRect();b.classList.add('nod')});
 
 // Het team: kaarten en onthulling
-$('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g;return `<button class="c ${o?'':'lock'}" data-i="${i}"><span class="n">€ ${g}</span>${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${o||g==GOAL?t:'???'}</h3></button>`}).join('');
+const paint5=()=>{$('an').innerHTML=A.map(([g,t,ro,f,s],i)=>{const o=tot>=g;return `<button class="c ${o?'':'lock'}" data-i="${i}"><span class="n">€ ${g}</span>${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3>${o||g==GOAL?t:'???'}</h3></button>`}).join('')};paint5();
 const card=(i,fresh)=>{const[g,t,ro,f,s]=A[i],o=tot>=g,d=$('dlg');d.className=(o?'':'lock')+(fresh?' fresh':'');
  d.innerHTML=`<div class="p">${fresh?Array.from({length:36},(_,k)=>`<i class="cf" style="left:${(k*37)%100}%;background:${['#fff','#17110f','#b9ecf5','#ffc53d'][k%4]};animation-delay:${(k*.13)%1.6}s"></i>`).join('')+'<p>Vrijgespeeld!</p>':`<p>€ ${g}</p>`}${svg(`<g class="${o?'':'lk'}">${s}</g>`)}<h3 id="dn">${o||g==GOAL?t:'???'}</h3><p>${o?`${ro}. ${f}`:`Nog ${eur(g-tot)} te gaan`}</p>${R[g]?`<p class="rw">Beloning: ${R[g]}</p>`:''}<button class="go" id="dx">${fresh?'Welkom in het team':'Sluiten'}</button></div>`;
  $('dx').onclick=()=>d.close();if(!d.open)d.showModal()};
@@ -218,8 +224,20 @@ $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
 let seen=+get('walrus-dieren',0)||0;const reveal=()=>{if(seen<open.length){card(seen++,true);put_('walrus-dieren',seen)}};
 $('dlg').addEventListener('close',()=>setTimeout(reveal,150));reveal();
 
-const ul=$('log');if(!data.length)ul.innerHTML='<li style="display:block">0 - 0. Wie opent de score?</li>';
-[...data].sort((a,b)=>a.d<b.d?1:-1).forEach(x=>{const li=document.createElement('li'),b=document.createElement('span'),t=document.createElement('span'),d=document.createElement('span');b.className='n';b.textContent='+ '+eur(x.eur);t.textContent=x.wie+(x.hoe?': '+x.hoe:'');const[y,m,q]=x.d.split('-');d.textContent=new Date(y,m-1,q).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});li.append(b,t,d);ul.append(li)});
+const paint6=()=>{const ul=$('log');ul.innerHTML='';if(!rows.length)ul.innerHTML='<li style="display:block">0 - 0. Wie opent de score?</li>';
+[...rows].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).forEach(x=>{const li=document.createElement('li'),b=document.createElement('span'),t=document.createElement('span'),d=document.createElement('span');b.className='n';b.textContent='+ '+eur(x.eur);t.textContent=x.wie+(x.hoe?': '+x.hoe:'')+(x.paid?'':' (nog te storten)');const[y,m,q]=x.d.split('-');d.textContent=new Date(y,m-1,q).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});li.append(b,t,d);ul.append(li)});};paint6();
+// Inleg opslaan: meteen zichtbaar, daarna bevestigd door de kassa
+const paint=()=>{calc();paint1();paint2();paint3();paint4();paint5();paint6()};
+const take=j=>{if(j&&j.ok&&Array.isArray(j.items)){remote=j.items.map(x=>({d:String(x.d),wie:String(x.wie),eur:+x.eur||0,hoe:String(x.hoe||''),paid:!!x.paid,id:x.id}));put_('walrus-kassa',JSON.stringify(remote));paint()}return j};
+const load=()=>LIVE&&!wait_.length&&fetch(API).then(r=>r.json()).then(j=>{if(!wait_.length){take(j);if(!$('dlg').open)reveal()}}).catch(()=>{});
+load();document.addEventListener('visibilitychange',()=>document.hidden||load());
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const pay=async(btn,e)=>{const b=$(btn),id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),old=b.textContent;b.disabled=true;b.textContent='Even geduld';
+ const w={d:today(),wie:e.wie,eur:FIX[e.hoe]&&e.wie!='Supporter'?FIX[e.hoe]:e.eur,hoe:e.hoe,id};wait_.push(w);paint();
+ const send=()=>fetch(API,{method:'POST',body:JSON.stringify({...e,id})}).then(r=>r.json());let j;
+ try{j=await send()}catch{try{j=await send()}catch{j={ok:false,fout:'Geen verbinding. Probeer het later opnieuw.'}}}
+ wait_=wait_.filter(x=>x!=w);if(j.ok)take(j);else paint();b.disabled=false;b.textContent=j.ok?'Staat in de pot!':old;if(j.ok&&!$('dlg').open)reveal();return j};
+const names=['dname','tname'];names.forEach(n=>{$(n).value=get('walrus-naam','');$(n).addEventListener('input',()=>{put_('walrus-naam',$(n).value);names.forEach(m=>{if(m!=n)$(m).value=$(n).value})})});
 
 // Basketspel: tik wanneer de walrus niet voor de bal staat
 const G=$('goal'),K=$('kp'),B=$('ball'),NT=$('nt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,spots=[400,235,565];
@@ -247,14 +265,19 @@ G.addEventListener('pointerup',shoot);G.addEventListener('keydown',e=>{if((e.key
 const I=[['Matchdag','Bal','Je meters leggen € 1 in voor elke match waarin je scoort of een assist geeft.'],['Maandduel','Tijger','Met z’n drieën. De laatste legt € 2 in.'],['Nieuwe skill','Giraf','Leer een move of trickshot en stuur het filmpje. Je meters leggen € 2 in.'],['Dierenspot','Wolf','Bijzonder dier gezien? Stuur een foto en je meters leggen € 1 in.'],['Klusje','Gorilla','Hond uitlaten, auto wassen of iemand helpen.'],['Tweedehands','Zebra','Verkoop een game, boek of te kleine schoenen.'],['Cadeaugeld','Olifant','Een stukje van je verjaardags- of nieuwjaarsgeld.'],['Zomaar','Pinguïn','Losse muntjes over, of gewoon zin.']];
 $('ide').innerHTML=I.map(([t,p,d])=>`<button type="button" data-t="${t}" aria-pressed="false">${pic(p)}<b>${t}</b>${d}</button>`).join('');
 $('ide').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('why').value=b.dataset.t;$('why').dispatchEvent(new Event('input',{bubbles:true}));$('leg').scrollIntoView({behavior:calm?'auto':'smooth'})}});
-const draw=()=>{const y=$('why').value.trim();$('msg').textContent=`Missie Walrus: + € ${document.querySelector('[name=am]:checked').value}${y?' ('+y+')':''}. Zetten jullie het op het scorebord?`;$('copy').textContent='Kopieer berichtje';document.querySelectorAll('#ide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==y))};
+const legin=()=>{const y=$('why').value.trim(),t=I.map(x=>x[0]).find(t=>y.toLowerCase().startsWith(t.toLowerCase())),eur=+document.querySelector('[name=am]:checked').value;return{wie:document.querySelector('[name=by]:checked').value,hoe:t||'Zomaar',uitleg:t?y.slice(t.length).replace(/^[\s:,-]+/,''):y,eur}};
+const draw=()=>{const y=$('why').value.trim();let e=legin();if(FIX[e.hoe]){$('a'+FIX[e.hoe]).checked=true;e=legin()}$('msg').textContent=LIVE?(e.wie=='Bas'&&FIX[e.hoe]&&e.hoe!='Maandduel'?`€ ${e.eur} voor Bas, betaald door de meters (${e.hoe})`:`${e.wie} legt € ${e.eur} in (${e.hoe})`):`Missie Walrus: + € ${e.eur}${y?' ('+y+')':''}. Zetten jullie het op het scorebord?`;$('copy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje';document.querySelectorAll('#ide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==y))};
+$('by').addEventListener('change',draw);
 $('am').addEventListener('change',draw);$('why').addEventListener('input',draw);draw();
 const copier=(btn,msg)=>$(btn).addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(msg).textContent);$(btn).textContent='Gekopieerd! Plak het in je chat'}catch{const r=document.createRange();r.selectNodeContents($(msg));const s=getSelection();s.removeAllRanges();s.addRange(r);$(btn).textContent='Tekst geselecteerd, kopieer ze zelf'}});
-copier('copy','msg');copier('dcopy','dmsg');
+const fail=(m,j)=>{$(m).textContent=j.fout||'Er ging iets mis. Probeer opnieuw.'};
+if(LIVE){$('copy').addEventListener('click',async()=>{const j=await pay('copy',legin());if(j.ok){$('why').value='';document.querySelectorAll('#ide button').forEach(b=>b.setAttribute('aria-pressed',false));$('msg').textContent='Gelukt! Kijk op Start hoe ver de walrus zwemt.'}else fail('msg',j)});
+$('dcopy').addEventListener('click',async()=>{const n=$('dname').value.trim();if(!n){$('dname').focus();$('dmsg').textContent='Vul eerst je naam in, zodat de meters weten wie je bent.';return}const j=await pay('dcopy',{wie:'Supporter',naam:n,hoe:'Bijdrage',eur:+document.querySelector('[name=do]:checked').value});if(j.ok)$('dmsg').textContent='Bedankt! Je krijgt een betaalverzoek van de meters.';else fail('dmsg',j)})}
+else{copier('copy','msg');copier('dcopy','dmsg')}
 // Betaallink van de bank (https://...). Leeg = enkel het berichtje.
 const PAY='';
 if(PAY.startsWith('https://')){$('pay').href=PAY;$('pay').hidden=false}
-const sup=()=>{$('dmsg').textContent=`Hoi! Ik wil graag € ${document.querySelector('[name=do]:checked').value} bijdragen aan Missie Walrus. Sturen jullie mij een betaalverzoek?`;$('dcopy').textContent='Kopieer berichtje'};
+const sup=()=>{const b=document.querySelector('[name=do]:checked').value;$('dmsg').textContent=LIVE?`Je legt € ${b} in de pot.`:`Hoi! Ik wil graag € ${b} bijdragen aan Missie Walrus. Sturen jullie mij een betaalverzoek?`;$('dcopy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje'};
 $('dam').addEventListener('change',sup);sup();
 
 // Dierenspelen. Er wordt niets automatisch betaald: een supporter vraagt achteraf een betaalverzoek.
@@ -262,11 +285,11 @@ const S=$('stage'),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(
 const HOW=['Geef elk dier het juiste eten. Haal er 12 in 25 seconden. Een foutje kost 2 seconden.','Vijf dierenvragen. Vier juist is gewonnen.','Vind de 6 paren in hoogstens 13 beurten.'];
 let turns=+get('walrus-beurten',0)||0,run=0,timer;
 const who=()=>document.querySelector('[name=who]:checked').value,game=()=>+document.querySelector('[name=gm]:checked').value;
-const tab=()=>{const t=who()=='sup',b=game()==3;$('who').hidden=b;$('tab').hidden=b||!(t&&turns);$('tmsg').textContent=`Hoi! Ik speelde ${turns} ${turns==1?'beurt':'beurten'} voor Missie Walrus en geef € ${turns} aan de pot. Sturen jullie mij een betaalverzoek?`;$('tcopy').textContent='Kopieer berichtje';
+const tab=()=>{const t=who()=='sup',b=game()==3;$('who').hidden=b;$('tab').hidden=b||!(t&&turns);$('tmsg').textContent=LIVE?`Jij speelde ${turns} ${turns==1?'beurt':'beurten'}: € ${turns} voor de pot.`:`Hoi! Ik speelde ${turns} ${turns==1?'beurt':'beurten'} voor Missie Walrus en geef € ${turns} aan de pot. Sturen jullie mij een betaalverzoek?`;$('tcopy').textContent=LIVE?'Zet in de pot':'Kopieer berichtje';
  $('rule').textContent=b?'Gratis voor iedereen, gewoon om te oefenen.':t?'Elke beurt kost € 1 en gaat naar de pot. Je betaalt achteraf.':'Gratis voor Bas. Winnen is € 1 voor de pot, één keer per spel per week.'};
 const save=()=>{put_('walrus-beurten',turns);tab()};
 const home=()=>{run++;clearInterval(timer);const g=game();S.hidden=g==3;$('court').hidden=g!=3;if(g==3)return;S.innerHTML=`<div class="face">${pic(ICON[g])}</div><h3>${NAMES[g]}</h3><p>${HOW[g]}</p><button class="go" id="go">${who()=='sup'?'Speel voor € 1':'Start'}</button>`;$('go').onclick=()=>{if(who()=='sup'){turns++;save()}[feed,quiz,memo][g](++run);S.scrollIntoView({behavior:calm?'auto':'smooth'})}};
-const over=(win,txt)=>{run++;clearInterval(timer);const sup=who()=='sup',g=NAMES[game()];S.innerHTML=`<div class="face">${pic(ICON[game()])}</div><h3>${win?'Gewonnen!':'Net niet'}</h3><p>${txt}</p>${sup?'<p>Bedankt, er gaat € 1 naar de pot.</p>':win?`<p class="w" id="wmsg">Missie Walrus: gewonnen met ${g}! Leggen jullie € 1 in de pot?</p>`:''}<div class="two2">${win&&!sup?'<button class="go" id="wcopy">Kopieer berichtje</button>':''}<button class="go alt" id="again">Nog eens</button></div>`;if($('wcopy'))copier('wcopy','wmsg');$('again').onclick=home};
+const over=(win,txt)=>{run++;clearInterval(timer);const sup=who()=='sup',g=NAMES[game()];S.innerHTML=`<div class="face">${pic(ICON[game()])}</div><h3>${win?'Gewonnen!':'Net niet'}</h3><p>${txt}</p>${sup?'<p>Bedankt, er gaat € 1 naar de pot.</p>':win?`<p class="w" id="wmsg">${LIVE?'Dat is € 1 voor de pot, betaald door de meters.':`Missie Walrus: gewonnen met ${g}! Leggen jullie € 1 in de pot?`}</p>`:''}<div class="two2">${win&&!sup?'<button class="go" id="wcopy">'+(LIVE?'Zet € 1 in de pot':'Kopieer berichtje')+'</button>':''}<button class="go alt" id="again">Nog eens</button></div>`;if($('wcopy')){if(LIVE)$('wcopy').onclick=async()=>{const j=await pay('wcopy',{wie:'Bas',hoe:g,eur:1});if(!$('wmsg'))return;if(j.ok){$('wmsg').textContent='Gelukt! Er staat € 1 extra in de pot.';$('wcopy').remove()}else fail('wmsg',j)};else copier('wcopy','wmsg')}$('again').onclick=home};
 const F={Vis:['Pinguïn'],Vlees:['Wolf','IJsbeer','Tijger','Leeuw','Uil'],Bamboe:['Rode panda'],'Gras en blad':['Giraf','Zebra','Olifant','Gorilla']};
 function feed(){let left=25,ok=0,cur,food;S.innerHTML=`<div class="hud"><span id="fs"></span><span id="ft"></span></div><div class="face" id="fa"></div><h3 id="fn"></h3><div class="opt">${Object.keys(F).map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div>`;
  const hud=()=>{$('fs').textContent=`${ok} van 12`;$('ft').textContent=`${Math.max(0,Math.ceil(left))} sec`},next=()=>{let c;do{food=mix(Object.keys(F))[0];c=mix(F[food])[0]}while(c==cur);cur=c;$('fa').innerHTML=pic(c);$('fn').textContent=c;hud()};next();
@@ -281,7 +304,7 @@ function memo(id){const six=mix(Z).slice(0,6).map(a=>a[1]),C=mix([...six,...six]
   else{busy=1;setTimeout(()=>{if(run!=id)return;[p,q].forEach(c=>{c.className='';c.textContent='€';c.setAttribute('aria-label','Kaart '+(+c.dataset.i+1))});busy=0},800)}
   if(n>=13&&hit<6){busy=1;setTimeout(()=>run==id&&over(false,`Je vond ${hit} van de 6 paren.`),900)}}}
 
-copier('tcopy','tmsg');$('tzero').addEventListener('click',()=>{turns=0;save()});
+if(LIVE)$('tcopy').addEventListener('click',async()=>{const n=$('tname').value.trim();if(!n){$('tname').focus();$('tmsg').textContent='Vul eerst je naam in, zodat de meters weten wie je bent.';return}const k=Math.min(50,turns),j=await pay('tcopy',{wie:'Supporter',naam:n,hoe:'Speelbeurten',eur:k});if(j.ok){turns-=k;save()}else fail('tmsg',j)});else copier('tcopy','tmsg');$('tzero').addEventListener('click',()=>{turns=0;save()});
 for(const i of['who','gm'])$(i).addEventListener('change',()=>{tab();home()});tab();home();
 }
 </script>
